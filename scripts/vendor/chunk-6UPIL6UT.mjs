@@ -1,0 +1,26 @@
+import { Xm as o } from "chunk-4PJ76OJM.mjs";
+var r = new o(async () => {
+  let e = await Promise.all([
+    import("https://app.framerstatic.com/dist-57FPVK77.mjs"),
+    import("https://app.framerstatic.com/dist-7E33OISL.mjs"),
+    import("https://app.framerstatic.com/dist-MKBIL3YM.mjs"),
+    import("https://app.framerstatic.com/dist-JCWXD2W4.mjs"),
+    import("https://app.framerstatic.com/dist-EZBJJDRO.mjs"),
+    import("https://app.framerstatic.com/dist-O54ZISA5.mjs"),
+    import("https://app.framerstatic.com/dist-D6AE74Y2.mjs"),
+    import("https://app.framerstatic.com/dist-MYRPK3HV.mjs"),
+    import("https://app.framerstatic.com/prosemirror-suggest-DFAYM7QE.mjs"),
+  ]);
+  return Object.assign({}, ...e);
+});
+function t() {
+  r.preload();
+}
+async function s() {
+  return r.readMaybeAsync();
+}
+function m() {
+  return r.use();
+}
+export { t as a, s as b, m as c };
+//# sourceMappingURL=chunk-6UPIL6UT.mjs.map

@@ -1,0 +1,50 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/events/nights",
+      "destination": "/events/nights.html"
+    },
+    {
+      "source": "/artists/artists",
+      "destination": "/artists/artists.html"
+    },
+    {
+      "source": "/events/nights/noctra-024",
+      "destination": "/events/nights/noctra-024.html"
+    },
+    {
+      "source": "/artists/artists/nova",
+      "destination": "/artists/artists/nova.html"
+    },
+    {
+      "source": "/artists/artists/kayo",
+      "destination": "/artists/artists/kayo.html"
+    },
+    {
+      "source": "/artists/artists/mira",
+      "destination": "/artists/artists/mira.html"
+    },
+    {
+      "source": "/artists/artists/alex",
+      "destination": "/artists/artists/alex.html"
+    },
+    {
+      "source": "/events/nights/noctra-020",
+      "destination": "/events/nights/noctra-020.html"
+    },
+    {
+      "source": "/events/nights/noctra-021",
+      "destination": "/events/nights/noctra-021.html"
+    },
+    {
+      "source": "/events/nights/noctra-022",
+      "destination": "/events/nights/noctra-022.html"
+    },
+    {
+      "source": "/events/nights/noctra-023",
+      "destination": "/events/nights/noctra-023.html"
+    }
+  ]
+}
