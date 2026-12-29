@@ -2079,7 +2079,7 @@
     <div class="ml-search-results" id="mlSearchResults">
       <a href="/"><span>MASSHAW LIVE — Home</span><span>Home ↗</span></a>
       <a href="/highlights"><span>Live Stage Reels &amp; Highlights</span><span>Highlights ↗</span></a>
-      <a href="/#next-event"><span>Shreya Ghoshal — Vizag (23 Jan 2027)</span><span>Next Event ↗</span></a>
+      <a href="/upcoming-events"><span>Shreya Ghoshal — Vizag (23 Jan 2027)</span><span>Upcoming Events ↗</span></a>
       <a href="/gallery"><span>Visual Archive &amp; Gallery (12 Works)</span><span>Gallery ↗</span></a>
       <a href="/about"><span>About MASSHAW &amp; Founder Ali Khadar</span><span>About ↗</span></a>
     </div>
@@ -2392,6 +2392,9 @@
       if (e.target === searchModal) searchModal.classList.remove('is-open');
     });
     if (searchInput && searchResults) {
+      searchResults.querySelectorAll('a').forEach(function(item) {
+        item.addEventListener('click', function() { searchModal.classList.remove('is-open'); });
+      });
       searchInput.addEventListener('input', function() {
         var q = searchInput.value.toLowerCase().trim();
         searchResults.querySelectorAll('a').forEach(function(item) {

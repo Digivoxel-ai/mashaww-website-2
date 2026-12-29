@@ -378,6 +378,72 @@ html, body { overflow-x: hidden; max-width: 100%; }
   .hl-btn-tickets, .gl-btn-tickets, .ct-btn-tickets, .ue-btn-tickets { padding: 7px 10px !important; font-size: 11px !important; }
   .hl-container, .gl-container, .ct-wrap, .ue-container { padding-left: 16px !important; padding-right: 16px !important; }
 }
+
+/* Unified Subpage Footer */
+.ml-sub-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 28px 0 36px;
+  background: #050806;
+  color: #fff;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+.ml-sub-ft-inner {
+  max-width: 1440px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+.ml-sub-ft-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.ml-sub-ft-brand-links {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-right: 6px;
+}
+.ml-sub-ft-brand-links a {
+  color: #a5a5a5;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+}
+.ml-sub-ft-brand-links a:hover { color: #b6ff00; }
+.ml-sub-ft-socials {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ml-sub-ft-socials a {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+.ml-sub-ft-socials a:hover {
+  border-color: #b6ff00;
+  color: #b6ff00;
+  background: rgba(182, 255, 0, 0.1);
+}
+@media (max-width: 600px) {
+  .ml-sub-ft-inner { padding: 0 16px; justify-content: center; text-align: center; }
+  .ml-sub-ft-right { justify-content: center; }
+}
 </style>
 </head>
 <body>
@@ -577,18 +643,32 @@ html, body { overflow-x: hidden; max-width: 100%; }
     </div>
   </section>
 
-  <footer class="hl-footer">
-    <div class="hl-container hl-footer-inner">
-      <a href="/" class="hl-brand"><img src="/assets/masshaw/masshaw-live-logo.png" alt="MASSHAW LIVE" style="height:36px;"></a>
-      <div class="hl-footer-links">
-        <a href="/">Home</a>
-        <a href="/highlights" style="color:var(--hl-neon);">Highlights</a>
-        <a href="/gallery">Gallery</a>
-        <a href="/about">About</a>
+  <footer class="ml-sub-footer">
+  <div class="ml-sub-ft-inner">
+    <a href="/" aria-label="MASSHAW LIVE Home"><img src="/assets/masshaw/masshaw-live-logo.png" alt="MASSHAW LIVE" style="height:36px;width:auto;display:block;"></a>
+    <div class="ml-sub-ft-right">
+      <div class="ml-sub-ft-brand-links">
+        <a href="https://www.instagram.com/masshawevents/" target="_blank" rel="noopener">Masshaw Events</a>
+        <a href="https://www.instagram.com/masshawlive/" target="_blank" rel="noopener">Masshaw Live</a>
       </div>
-      <span style="font-size:12px;color:var(--hl-muted);">© 2027 MASSHAW</span>
+      <div class="ml-sub-ft-socials">
+        <a href="https://www.facebook.com/share/18Ps8euH8f/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+        </a>
+        <a href="https://www.youtube.com/@masshawevents7057" target="_blank" rel="noopener" aria-label="YouTube">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/masshaw-events-462543458/" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.38 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/masshawevents/" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+      </div>
+      <span style="font-size:12px;color:#a5a5a5;margin-left:4px;">© 2027 MASSHAW</span>
     </div>
-  </footer>
+  </div>
+</footer>
 
 
   <div class="hl-modal" id="hlModal" role="dialog" aria-modal="true" aria-label="Highlight Video Player">

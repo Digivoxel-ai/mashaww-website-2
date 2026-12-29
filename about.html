@@ -919,6 +919,72 @@
     .ab-nav-right { gap: 6px; }
     .ab-brand img { height: 26px !important; }
   }
+
+/* Unified Subpage Footer */
+.ml-sub-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 28px 0 36px;
+  background: #050806;
+  color: #fff;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+.ml-sub-ft-inner {
+  max-width: 1440px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+.ml-sub-ft-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.ml-sub-ft-brand-links {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-right: 6px;
+}
+.ml-sub-ft-brand-links a {
+  color: #a5a5a5;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+}
+.ml-sub-ft-brand-links a:hover { color: #b6ff00; }
+.ml-sub-ft-socials {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ml-sub-ft-socials a {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+.ml-sub-ft-socials a:hover {
+  border-color: #b6ff00;
+  color: #b6ff00;
+  background: rgba(182, 255, 0, 0.1);
+}
+@media (max-width: 600px) {
+  .ml-sub-ft-inner { padding: 0 16px; justify-content: center; text-align: center; }
+  .ml-sub-ft-right { justify-content: center; }
+}
 </style>
 <!-- AB-REDESIGN-CSS-END --><base href="/">
 	<meta charset="utf-8">
@@ -1136,7 +1202,7 @@
               <li>Event management</li>
               <li>Audience engagement</li>
             </ul>
-            <a href="https://www.instagram.com/masshawevents/" target="_blank" rel="noopener" class="ab-ig-btn">Explore on Instagram ↗</a>
+            <a href="https://www.instagram.com/masshawevents/" target="_blank" rel="noopener" class="ab-ig-btn">Follow @masshawevents ↗</a>
           </div>
         </article>
 
@@ -1155,7 +1221,7 @@
               <li>Talent platforms</li>
               <li>Industry collaborations</li>
             </ul>
-            <a href="https://www.instagram.com/masshawlive/" target="_blank" rel="noopener" class="ab-ig-btn">Explore on Instagram ↗</a>
+            <a href="https://www.instagram.com/masshawlive/" target="_blank" rel="noopener" class="ab-ig-btn">Follow @masshawlive ↗</a>
           </div>
         </article>
       </div>
@@ -1413,18 +1479,15 @@
   </section>
 
   <!-- STEP 10: Footer -->
-  <footer class="ab-footer">
-    <div class="ab-container ab-footer-inner">
-      <a href="/" class="ab-brand"><img src="/assets/masshaw/masshaw-live-logo.png" alt="MASSHAW LIVE" style="height:36px;"></a>
-      <div class="ab-footer-links">
-        <a href="./gallery">Work</a>
-        <a href="./about" style="color:var(--ab-neon);">About</a>
-        <a href="/contact">Contact</a>
-        <span style="opacity:0.25;">|</span>
+  <footer class="ml-sub-footer">
+  <div class="ml-sub-ft-inner">
+    <a href="/" aria-label="MASSHAW LIVE Home"><img src="/assets/masshaw/masshaw-live-logo.png" alt="MASSHAW LIVE" style="height:36px;width:auto;display:block;"></a>
+    <div class="ml-sub-ft-right">
+      <div class="ml-sub-ft-brand-links">
         <a href="https://www.instagram.com/masshawevents/" target="_blank" rel="noopener">Masshaw Events</a>
         <a href="https://www.instagram.com/masshawlive/" target="_blank" rel="noopener">Masshaw Live</a>
       </div>
-      <div class="ab-footer-socials">
+      <div class="ml-sub-ft-socials">
         <a href="https://www.facebook.com/share/18Ps8euH8f/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
         </a>
@@ -1437,10 +1500,11 @@
         <a href="https://www.instagram.com/masshawevents/" target="_blank" rel="noopener" aria-label="Instagram">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
         </a>
-        <span style="font-size:12px;color:var(--ab-muted);margin-left:8px;">© 2027 MASSHAW</span>
       </div>
+      <span style="font-size:12px;color:#a5a5a5;margin-left:4px;">© 2027 MASSHAW</span>
     </div>
-  </footer>
+  </div>
+</footer>
 </div>
 <!-- AB-REDESIGN-HTML-END -->
 
