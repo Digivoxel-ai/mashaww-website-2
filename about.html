@@ -1456,16 +1456,46 @@
     });
   });
 
-  // Sound toggle proxy
+  // 3-song 1-min-each background music playlist
   var soundBtn = document.getElementById('abSoundBtn');
   var soundLabel = document.getElementById('abSoundLabel');
   var soundOn = false;
+  var playlist = [
+    '/assets/misc/o4g3FXYuiUJIG0e5Lhik1jhMbVs.mp3',
+    '/assets/misc/UtVnZ4bejiXG1fEDquBCWVKmDc.mp3',
+    '/assets/misc/gZONRtDc7kkaczniZcXetSCw4U.mp3'
+  ];
+  var trackIndex = 0;
+  var maxTrackSec = 60;
+  var baseVol = 0.45;
+  var bgAudio = new Audio(playlist[trackIndex]);
+  bgAudio.volume = baseVol;
+  function playNextTrack() {
+    trackIndex = (trackIndex + 1) % playlist.length;
+    bgAudio.src = playlist[trackIndex];
+    bgAudio.volume = baseVol;
+    if (soundOn) {
+      bgAudio.play().catch(function(){});
+    }
+  }
+  bgAudio.addEventListener('timeupdate', function() {
+    if (bgAudio.currentTime >= maxTrackSec) {
+      playNextTrack();
+    } else if (bgAudio.currentTime >= maxTrackSec - 1.5) {
+      bgAudio.volume = baseVol * Math.max(0, (maxTrackSec - bgAudio.currentTime) / 1.5);
+    }
+  });
+  bgAudio.addEventListener('ended', playNextTrack);
   if (soundBtn && soundLabel) {
     soundBtn.addEventListener('click', function() {
       soundOn = !soundOn;
+      soundBtn.setAttribute('aria-pressed', String(soundOn));
       soundLabel.textContent = soundOn ? 'SOUND ON' : 'SOUND OFF';
-      var framerSound = document.querySelector('#main [role="button"]');
-      if (framerSound) framerSound.click();
+      if (soundOn) {
+        bgAudio.play().catch(function(){});
+      } else {
+        bgAudio.pause();
+      }
     });
   }
 })();

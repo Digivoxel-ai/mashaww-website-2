@@ -325,11 +325,33 @@ html, body { overflow-x: hidden; max-width: 100%; }
 }
 @media (max-width: 860px) {
   .hl-nav-links, .hl-nav-divider,
-  .gl-nav-links, .gl-nav-divider,
+  .gl-nav-links, .gl-nav-divider, .gl-sound-btn,
   .ct-nav-links, .ct-nav-divider,
   .ue-nav-links, .ue-nav-divider { display: none !important; }
   .ml-mob-burger { display: inline-flex; }
 }
+.gl-sound-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.04);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.gl-eq { display: inline-flex; align-items: center; gap: 2px; height: 12px; }
+.gl-eq span { width: 2px; background: #b6ff00; border-radius: 2px; }
+.gl-eq span:nth-child(1) { height: 5px; }
+.gl-eq span:nth-child(2) { height: 11px; }
+.gl-eq span:nth-child(3) { height: 7px; }
+.gl-eq span:nth-child(4) { height: 10px; }
 @media (max-width: 600px) {
   .hl-nav-outer, .gl-nav-outer, .ct-nav-outer, .ue-nav-outer { padding: 8px 12px 12px !important; }
   .hl-nav, .gl-nav, .ct-nav, .ue-nav { padding: 8px 12px !important; gap: 8px !important; }
@@ -456,7 +478,7 @@ html, body { overflow-x: hidden; max-width: 100%; }
         <li><a href="./about">About</a></li>
       </ul>
       <div>
-        <div class="ml-mob-right"><a href="https://www.district.in/events/shreya-ghoshal-the-unstoppable-india-tour-vizag-buy-tickets" target="_blank" rel="noopener" class="gl-btn-tickets">GET TICKETS ↗</a><button type="button" class="ml-mob-burger" id="mlMobBurger" aria-label="Open menu">☰</button></div>
+        <div class="ml-mob-right"><a href="https://www.district.in/events/shreya-ghoshal-the-unstoppable-india-tour-vizag-buy-tickets" target="_blank" rel="noopener" class="gl-btn-tickets">GET TICKETS ↗</a><button type="button" class="gl-sound-btn" id="glSoundBtn" aria-pressed="false"><span class="gl-eq" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span id="glSoundLabel">SOUND OFF</span></button><button type="button" class="ml-mob-burger" id="mlMobBurger" aria-label="Open menu">☰</button></div>
       </div>
     </header>
   </div>
@@ -675,6 +697,19 @@ html, body { overflow-x: hidden; max-width: 100%; }
 </div>
 <script>
 (function(){
+  var sb=document.getElementById('glSoundBtn'), sl=document.getElementById('glSoundLabel'), on=false;
+  var pl=['/assets/misc/o4g3FXYuiUJIG0e5Lhik1jhMbVs.mp3','/assets/misc/UtVnZ4bejiXG1fEDquBCWVKmDc.mp3','/assets/misc/gZONRtDc7kkaczniZcXetSCw4U.mp3'];
+  var ti=0, maxS=60, bv=0.45, au=new Audio(pl[0]);
+  au.volume=bv;
+  function nxt(){ ti=(ti+1)%pl.length; au.src=pl[ti]; au.volume=bv; if(on) au.play().catch(function(){}); }
+  au.addEventListener('timeupdate',function(){ if(au.currentTime>=maxS){ nxt(); } else if(au.currentTime>=maxS-1.5){ au.volume=bv*Math.max(0,(maxS-au.currentTime)/1.5); } });
+  au.addEventListener('ended',nxt);
+  if(sb&&sl){
+    sb.addEventListener('click',function(){
+      on=!on; sb.setAttribute('aria-pressed',String(on)); sl.textContent=on?'SOUND ON':'SOUND OFF';
+      if(on){ au.play().catch(function(){}); } else { au.pause(); }
+    });
+  }
   var b=document.getElementById('mlMobBurger'), d=document.getElementById('mlMobDrawer'), c=document.getElementById('mlMobClose');
   if(b&&d&&c){
     b.addEventListener('click',function(){d.classList.add('is-open');});
