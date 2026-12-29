@@ -42,6 +42,67 @@ const server = http.createServer((req, res) => {
     res.end('Bad request');
     return;
   }
+  if (req.method === 'POST' && url === '/api/contact') {
+    let body = '';
+    req.on('data', (chunk) => {
+      body += chunk;
+      if (body.length > 1e6) req.destroy();
+    });
+    req.on('end', () => {
+      try {
+        const entry = JSON.parse(body || '{}');
+        const storePath = path.join(ROOT, 'enquiries.json');
+        let list = [];
+        if (fs.existsSync(storePath)) {
+          try { list = JSON.parse(fs.readFileSync(storePath, 'utf8') || '[]'); } catch { list = []; }
+        }
+        list.push({ id: Date.now(), ...entry });
+        fs.writeFileSync(storePath, JSON.stringify(list, null, 2), 'utf8');
+        res.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
+        res.end(JSON.stringify({ ok: true }));
+      } catch {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: false }));
+      }
+    });
+    return;
+  }
+  if (req.method === 'POST' && url === '/api/newsletter') {
+    let body = '';
+    req.on('data', (chunk) => {
+      body += chunk;
+      if (body.length > 1e5) req.destroy();
+    });
+    req.on('end', () => {
+      try {
+        const data = JSON.parse(body || '{}');
+        const email = String(data.email || '').trim().toLowerCase();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+          res.writeHead(400, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
+          res.end(JSON.stringify({ ok: false, error: 'invalid_email' }));
+          return;
+        }
+        const storePath = path.join(ROOT, 'newsletter-subscribers.json');
+        let list = [];
+        if (fs.existsSync(storePath)) {
+          try { list = JSON.parse(fs.readFileSync(storePath, 'utf8') || '[]'); } catch { list = []; }
+        }
+        if (list.some((item) => String(item.email || '').toLowerCase() === email)) {
+          res.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
+          res.end(JSON.stringify({ ok: true, status: 'duplicate' }));
+          return;
+        }
+        list.push({ id: Date.now(), email, subscribedAt: new Date().toISOString() });
+        fs.writeFileSync(storePath, JSON.stringify(list, null, 2), 'utf8');
+        res.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
+        res.end(JSON.stringify({ ok: true, status: 'subscribed' }));
+      } catch {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: false }));
+      }
+    });
+    return;
+  }
   if (url === '/') url = '/index.html';
 
   let filePath = path.join(ROOT, url);
@@ -52,8 +113,8 @@ const server = http.createServer((req, res) => {
   }
 
   const serveFile = (pathToFile, status = 200) => {
-    fs.readFile(pathToFile, (err, data) => {
-      if (err) {
+    fs.stat(pathToFile, (err, stats) => {
+      if (err || !stats.isFile()) {
         // Clean URLs: /about -> about.html; unknown pages get 404.html
         if (!path.extname(pathToFile)) {
           return serveFile(pathToFile.replace(/[\\/]+$/, '') + '.html');
@@ -67,12 +128,41 @@ const server = http.createServer((req, res) => {
       }
       const ext  = path.extname(pathToFile).toLowerCase();
       const mime = MIME[ext] || 'application/octet-stream';
+      const total = stats.size;
+      const range = req.headers.range;
+      const cacheControl = ext === '.html' ? 'no-cache' : 'public, max-age=86400';
+
+      if (range && status === 200) {
+        const parts = range.replace(/bytes=/, '').split('-');
+        const start = parseInt(parts[0], 10) || 0;
+        const end = parts[1] ? Math.min(parseInt(parts[1], 10), total - 1) : total - 1;
+        if (start >= total || start > end) {
+          res.writeHead(416, { 'Content-Range': `bytes */${total}` });
+          res.end();
+          return;
+        }
+        res.writeHead(206, {
+          'Content-Range': `bytes ${start}-${end}/${total}`,
+          'Accept-Ranges': 'bytes',
+          'Content-Length': end - start + 1,
+          'Content-Type': mime,
+          'Access-Control-Allow-Origin': '*',
+          'Cache-Control': cacheControl,
+        });
+        if (req.method === 'HEAD') { res.end(); return; }
+        fs.createReadStream(pathToFile, { start, end }).pipe(res);
+        return;
+      }
+
       res.writeHead(status, {
         'Content-Type': mime,
+        'Content-Length': total,
+        'Accept-Ranges': 'bytes',
         'Access-Control-Allow-Origin': '*',
-        'Cache-Control': 'no-cache',
+        'Cache-Control': cacheControl,
       });
-      res.end(data);
+      if (req.method === 'HEAD') { res.end(); return; }
+      fs.createReadStream(pathToFile).pipe(res);
     });
   };
 

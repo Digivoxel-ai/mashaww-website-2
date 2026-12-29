@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Highlights | MASSHAW LIVE, Hyderabad</title>
+  <meta name="description" content="Watch live concert highlights, festival reels, and stage moments from MASSHAW LIVE.">
+  <link rel="icon" href="/assets/masshaw/favicon.png">
+  <style>
+    :root {
+      --hl-bg: #050806;
+      --hl-surface: #0a0f0b;
+      --hl-neon: #b6ff00;
+      --hl-border: rgba(255, 255, 255, 0.12);
+      --hl-border-neon: rgba(182, 255, 0, 0.45);
+      --hl-muted: #a5a5a5;
+    }
+    html { scroll-padding-top: 96px; }
+    html, body {
+      background: var(--hl-bg);
+      color: #fff;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    .hl-container { max-width: 1440px; width: 100%; margin: 0 auto; padding: 0 28px; }
+    .hl-accent { color: var(--hl-neon); }
+
+    /* Fixed 1440px Navbar matching all pages */
+    .hl-nav-outer {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 9990;
+      padding: 12px 28px 18px;
+      background: linear-gradient(180deg, rgba(5, 8, 6, 0.98) 0%, rgba(5, 8, 6, 0.90) 68%, rgba(5, 8, 6, 0) 100%);
+      pointer-events: none;
+    }
+    .hl-nav {
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 9px 18px 9px 20px;
+      border-radius: 12px;
+      background: rgba(8, 12, 9, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      pointer-events: auto;
+    }
+    .hl-nav-left { display: flex; align-items: center; gap: 18px; }
+    .hl-brand img { height: 36px; width: auto; display: block; }
+    .hl-nav-divider { width: 1px; height: 24px; background: rgba(255, 255, 255, 0.18); }
+    .hl-nav-links {
+      display: flex; align-items: center; gap: 32px;
+      list-style: none; margin: 0; padding: 0;
+    }
+    .hl-nav-links a {
+      color: rgba(255, 255, 255, 0.88);
+      text-decoration: none;
+      font-size: 13px; font-weight: 600;
+      letter-spacing: 0.09em; text-transform: uppercase;
+      padding: 4px 0; position: relative;
+    }
+    .hl-nav-links a.is-active, .hl-nav-links a:hover { color: var(--hl-neon); }
+    .hl-nav-links a.is-active::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: -2px;
+      height: 2px; background: var(--hl-neon);
+    }
+    .hl-btn-tickets {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--hl-neon); color: #050806;
+      text-decoration: none; font-size: 12.5px; font-weight: 800;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 8px 14px; border-radius: 8px; white-space: nowrap;
+    }
+
+    /* Hero */
+    .hl-hero {
+      position: relative;
+      overflow: hidden;
+      padding: 118px 0 42px;
+      border-bottom: 1px solid rgba(182, 255, 0, 0.22);
+      background: #050806;
+    }
+    .hl-hero-lights {
+      position: absolute;
+      top: 58px;
+      left: 0;
+      right: 0;
+      width: 100%;
+      height: calc(100% - 58px);
+      object-fit: cover;
+      object-position: right top;
+      mix-blend-mode: screen;
+      opacity: 0.95;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .hl-hero .hl-container {
+      position: relative;
+      z-index: 2;
+    }
+    .hl-eyebrow { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .hl-slashes { display: inline-flex; gap: 3px; }
+    .hl-slashes span { width: 6px; height: 15px; background: var(--hl-neon); transform: skewX(-18deg); display: inline-block; }
+    .hl-pill {
+      padding: 4px 11px; border-radius: 6px;
+      border: 1px solid var(--hl-border); background: rgba(10, 15, 11, 0.75);
+      font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+    }
+    .hl-h1 {
+      font-family: 'Bebas Neue', Impact, sans-serif;
+      font-size: clamp(3rem, 5.2vw, 4.6rem);
+      line-height: 0.94; margin: 0 0 10px;
+      letter-spacing: 0.02em;
+    }
+    .hl-sub { color: var(--hl-muted); font-size: 14.5px; margin: 0; max-width: 560px; }
+
+    /* Video Wall Grid */
+    .hl-wall-section { padding: 36px 0 72px; }
+    .hl-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 22px;
+      align-items: start;
+    }
+    .hl-card {
+      position: relative;
+      background: var(--hl-surface);
+      border: 1px solid rgba(182, 255, 0, 0.48);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 0 22px rgba(182, 255, 0, 0.08), inset 0 0 12px rgba(182, 255, 0, 0.05);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .hl-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 20%; right: 20%; height: 2px;
+      background: radial-gradient(ellipse at center, rgba(182, 255, 0, 0.9), transparent 75%);
+      z-index: 5;
+      pointer-events: none;
+    }
+    .hl-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--hl-neon);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65), 0 0 28px rgba(182, 255, 0, 0.22);
+    }
+    .hl-media {
+      position: relative;
+      width: 100%;
+      background: #080c09;
+      overflow: hidden;
+    }
+    .hl-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hl-controls {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hl-ctrl-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      background: rgba(5, 8, 6, 0.72);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+    .hl-ctrl-btn:hover,
+    .hl-mute-btn.is-unmuted {
+      border-color: var(--hl-neon);
+      background: var(--hl-neon);
+      color: #050806;
+    }
+    .hl-overlay {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      z-index: 3;
+      padding: 44px 16px 16px;
+      background: linear-gradient(180deg, transparent 0%, rgba(5, 8, 6, 0.92) 78%);
+      pointer-events: none;
+    }
+    .hl-cat {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--hl-neon);
+      margin-bottom: 4px;
+    }
+    .hl-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #fff;
+    }
+
+    /* Footer */
+    .hl-footer {
+      padding: 28px 0 36px;
+      background: #040605;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .hl-footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
+    .hl-footer-links { display: flex; flex-wrap: wrap; gap: 20px; font-size: 12.5px; }
+    .hl-footer-links a { color: rgba(255, 255, 255, 0.8); text-decoration: none; }
+    .hl-footer-links a:hover { color: var(--hl-neon); }
+
+    @media (max-width: 1180px) { .hl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 860px) {
+      .hl-nav-links, .hl-nav-divider { display: none; }
+      .hl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) { .hl-grid { grid-template-columns: 1fr; } }
+
+    .hl-video { cursor: pointer; }
+    .hl-card.is-playing {
+      border-color: var(--hl-border-neon);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65), 0 0 24px rgba(182, 255, 0, 0.14);
+    }
+
+    /* Fullscreen / Theater Modal */
+    .hl-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: rgba(4, 6, 4, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .hl-modal.is-open { display: flex; }
+    .hl-modal-box {
+      position: relative;
+      width: 100%;
+      max-width: 1040px;
+      background: #080c09;
+      border: 1px solid var(--hl-border-neon);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.85);
+    }
+    .hl-modal-video-wrap {
+      position: relative;
+      width: 100%;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hl-modal-video {
+      width: 100%;
+      max-height: 78vh;
+      display: block;
+      object-fit: contain;
+      background: #000;
+    }
+    .hl-modal-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 18px;
+      background: rgba(8, 12, 9, 0.96);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      flex-wrap: wrap;
+    }
+    .hl-modal-meta strong { display: block; font-size: 16px; color: #fff; }
+    .hl-modal-meta span { font-size: 11.5px; color: var(--hl-neon); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+    .hl-modal-actions { display: flex; align-items: center; gap: 10px; }
+    .hl-modal-btn {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+    .hl-modal-btn:hover, .hl-modal-btn.is-active {
+      border-color: var(--hl-neon);
+      background: var(--hl-neon);
+      color: #050806;
+    }
+
+  
+/* Unified Responsive Mobile Nav & Overflow Guard */
+html, body { overflow-x: hidden; max-width: 100%; }
+.ml-mob-right { display: flex; align-items: center; gap: 10px; }
+.ml-mob-burger {
+  display: none;
+  width: 38px; height: 38px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(12,17,13,0.9);
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+}
+.ml-mob-drawer {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  background: rgba(5,8,6,0.97);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: 24px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+}
+.ml-mob-drawer.is-open { display: flex; }
+.ml-mob-drawer a {
+  color: #fff;
+  text-decoration: none;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 32px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.ml-mob-drawer a:hover { color: #b6ff00; }
+.ml-mob-close {
+  position: absolute;
+  top: 18px; right: 20px;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.22);
+  background: transparent;
+  color: #fff;
+  font-size: 24px;
+  cursor: pointer;
+}
+@media (max-width: 860px) {
+  .hl-nav-links, .hl-nav-divider,
+  .gl-nav-links, .gl-nav-divider,
+  .ct-nav-links, .ct-nav-divider,
+  .ue-nav-links, .ue-nav-divider { display: none !important; }
+  .ml-mob-burger { display: inline-flex; }
+}
+@media (max-width: 600px) {
+  .hl-nav-outer, .gl-nav-outer, .ct-nav-outer, .ue-nav-outer { padding: 8px 12px 12px !important; }
+  .hl-nav, .gl-nav, .ct-nav, .ue-nav { padding: 8px 12px !important; gap: 8px !important; }
+  .hl-brand img, .gl-brand img, .ct-brand img, .ue-brand img { height: 28px !important; }
+  .hl-btn-tickets, .gl-btn-tickets, .ct-btn-tickets, .ue-btn-tickets { padding: 7px 10px !important; font-size: 11px !important; }
+  .hl-container, .gl-container, .ct-wrap, .ue-container { padding-left: 16px !important; padding-right: 16px !important; }
+}
+</style>
+</head>
+<body>
+  <div class="hl-nav-outer">
+    <header class="hl-nav">
+      <div class="hl-nav-left">
+        <a href="/" class="hl-brand" aria-label="MASSHAW LIVE Home">
+          <img src="/assets/masshaw/masshaw-live-logo.png" alt="MASSHAW LIVE">
+        </a>
+        <span class="hl-nav-divider" aria-hidden="true"></span>
+      </div>
+      <ul class="hl-nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/highlights" class="is-active">Highlights</a></li>
+        <li><a href="/gallery">Gallery</a></li>
+        <li><a href="/about">About</a></li>
+      </ul>
+      <div>
+        <div class="ml-mob-right"><a href="https://www.district.in/events/shreya-ghoshal-the-unstoppable-india-tour-vizag-buy-tickets" target="_blank" rel="noopener" class="hl-btn-tickets">GET TICKETS ↗</a><button type="button" class="ml-mob-burger" id="mlMobBurger" aria-label="Open menu">☰</button></div>
+      </div>
+    </header>
+  </div>
+
+  <section class="hl-hero">
+    <img class="hl-hero-lights" src="/assets/masshaw/gallery-hero-lights.jpg" alt="" aria-hidden="true">
+    <div class="hl-container">
+      <div class="hl-eyebrow"><span class="hl-slashes"><span></span><span></span></span><span class="hl-pill">LIVE STAGE REELS</span></div>
+      <h1 class="hl-h1">MASSHAW <span class="hl-accent">HIGHLIGHTS.</span></h1>
+      <p class="hl-sub">Concert moments, maestro performances, and live crowd energy from MASSHAW LIVE. Click the volume button on any card to listen.</p>
+    </div>
+  </section>
+
+  <section class="hl-wall-section">
+    <div class="hl-container">
+      <div class="hl-grid">
+      <article class="hl-card">
+        <div class="hl-media" style="aspect-ratio: 4 / 3;">
+          <video class="hl-video" src="/assets/videos/icons_of_music.mp4" muted loop playsinline preload="auto"></video>
+          <div class="hl-controls">
+            <button type="button" class="hl-ctrl-btn hl-play-btn" aria-label="Play or pause" title="Play / Pause">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+            </button>
+            <button type="button" class="hl-ctrl-btn hl-mute-btn" aria-label="Unmute video" title="Mute / Unmute" aria-pressed="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+            </button>
+            <button type="button" class="hl-ctrl-btn hl-fs-btn" aria-label="Fullscreen" title="Fullscreen">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            </button>
+          </div>
+          <div class="hl-overlay">
+            <span class="hl-cat">Legendary Artists, Timeless Moments</span>
+            <h2 class="hl-title">Icons of Music</h2>
+          </div>
+        </div>
+      </article>
+      <article class="hl-card">
+        <div class="hl-media" style="aspect-ratio: 4 / 3;">
+          <video class="hl-video" src="/assets/videos/shreya-ghoshal-live-in-concert.mp4" muted loop playsinline preload="auto"></video>
+          <div class="hl-controls">
+            <button type="button" class="hl-ctrl-btn hl-play-btn" aria-label="Play or pause" title="Play / Pause">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+            </button>
+            <button type="button" class="hl-ctrl-btn hl-mute-btn" aria-label="Unmute video" title="Mute / Unmute" aria-pressed="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+            </button>
+            <button type="button" class="hl-ctrl-btn hl-fs-btn" aria-label="Fullscreen" title="Fullscreen">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            </button>
+          </div>
+          <div class="hl-overlay">
+            <span class="hl-cat">Voice of Grace • Live Performances, Timeless Vocals</span>
+            <h2 class="hl-title">Shreya Ghoshal Live in Concert</h2>
+          </div>
+        </div>
+      </article>
+      <article class="hl-card">
+        <div class="hl-media" style="aspect-ratio: 4 / 3;">
+          <video class="hl-video" src="/assets/videos/ilaiyaraaja-live-in-concert.mp4" muted loop playsinline preload="auto"></video>
+          <div class="hl-controls">
+            <button type="button" class="hl-ctrl-btn hl-play-btn" aria-label="Play or pause" title="Play / Pause">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+            </button>
+            <button type="button" class="hl-ctrl-btn hl-mute-btn" aria-label="Unmute video" title="Mute / Unmute" aria-pressed="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+            </button>
+            <button type="button" class="hl-ctrl-btn hl-fs-btn" aria-label="Fullscreen" title="Fullscreen">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            </button>
+          </div>
+          <div class="hl-overlay">
+            <span class="hl-cat">Maestro’s Grace, Crowd’s Roar</span>
+            <h2 class="hl-title">Ilaiyaraaja Live in Concert</h2>
+          </div>
+        </div>
+      </article>
+      <article class="hl-card">
+        <div class="hl-media" style="aspect-ratio: 4 / 3;">
+          <video class="hl-video" src="/assets/videos/ar_rehman_live_concert.mp4" muted loop playsinline preload="auto"></video>
+          <div class="hl-controls">
+            <button type="button" class="hl-ctrl-btn hl-play-btn" aria-label="Play or pause" title="Play / Pause">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+            </button>
+            <button type="button" class="hl-ctrl-btn hl-mute-btn" aria-label="Unmute video" title="Mute / Unmute" aria-pressed="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+            </button>
+            <button type="button" class="hl-ctrl-btn hl-fs-btn" aria-label="Fullscreen" title="Fullscreen">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            </button>
+          </div>
+          <div class="hl-overlay">
+            <span class="hl-cat">Stadium Magic, Electric Nights</span>
+            <h2 class="hl-title">A. R. Rahman Live in Concert</h2>
+          </div>
+        </div>
+      </article>
+      <article class="hl-card">
+        <div class="hl-media" style="aspect-ratio: 4 / 3;">
+          <video class="hl-video" src="/assets/videos/melody-queen-on-stage.mp4" muted loop playsinline preload="auto"></video>
+          <div class="hl-controls">
+            <button type="button" class="hl-ctrl-btn hl-play-btn" aria-label="Play or pause" title="Play / Pause">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+            </button>
+            <button type="button" class="hl-ctrl-btn hl-mute-btn" aria-label="Unmute video" title="Mute / Unmute" aria-pressed="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+            </button>
+            <button type="button" class="hl-ctrl-btn hl-fs-btn" aria-label="Fullscreen" title="Fullscreen">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            </button>
+          </div>
+          <div class="hl-overlay">
+            <span class="hl-cat">Soulful Vocals, Pure Emotion</span>
+            <h2 class="hl-title">Melody Queen on Stage</h2>
+          </div>
+        </div>
+      </article>
+      <article class="hl-card">
+        <div class="hl-media" style="aspect-ratio: 4 / 3;">
+          <video class="hl-video" src="/assets/videos/ar-rahman-grand-concert-night.mp4" muted loop playsinline preload="auto"></video>
+          <div class="hl-controls">
+            <button type="button" class="hl-ctrl-btn hl-play-btn" aria-label="Play or pause" title="Play / Pause">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+            </button>
+            <button type="button" class="hl-ctrl-btn hl-mute-btn" aria-label="Unmute video" title="Mute / Unmute" aria-pressed="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+            </button>
+            <button type="button" class="hl-ctrl-btn hl-fs-btn" aria-label="Fullscreen" title="Fullscreen">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            </button>
+          </div>
+          <div class="hl-overlay">
+            <span class="hl-cat">Grand Concert Night</span>
+            <h2 class="hl-title">A. R. Rahman Live in Hyderabad</h2>
+          </div>
+        </div>
+      </article>
+      <article class="hl-card">
+        <div class="hl-media" style="aspect-ratio: 4 / 3;">
+          <video class="hl-video" src="/assets/videos/symphony-of-a-legend.mp4" muted loop playsinline preload="auto"></video>
+          <div class="hl-controls">
+            <button type="button" class="hl-ctrl-btn hl-play-btn" aria-label="Play or pause" title="Play / Pause">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+            </button>
+            <button type="button" class="hl-ctrl-btn hl-mute-btn" aria-label="Unmute video" title="Mute / Unmute" aria-pressed="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+            </button>
+            <button type="button" class="hl-ctrl-btn hl-fs-btn" aria-label="Fullscreen" title="Fullscreen">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            </button>
+          </div>
+          <div class="hl-overlay">
+            <span class="hl-cat">Orchestral Magic, Timeless Compositions</span>
+            <h2 class="hl-title">Symphony of a Legend</h2>
+          </div>
+        </div>
+      </article>
+      <article class="hl-card">
+        <div class="hl-media" style="aspect-ratio: 4 / 3;">
+          <video class="hl-video" src="/assets/videos/sreya_goushal_2.mp4" muted loop playsinline preload="auto"></video>
+          <div class="hl-controls">
+            <button type="button" class="hl-ctrl-btn hl-play-btn" aria-label="Play or pause" title="Play / Pause">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+            </button>
+            <button type="button" class="hl-ctrl-btn hl-mute-btn" aria-label="Unmute video" title="Mute / Unmute" aria-pressed="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+            </button>
+            <button type="button" class="hl-ctrl-btn hl-fs-btn" aria-label="Fullscreen" title="Fullscreen">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            </button>
+          </div>
+          <div class="hl-overlay">
+            <span class="hl-cat">All Hearts Tour, Live Emotion</span>
+            <h2 class="hl-title">Golden Stage Presence</h2>
+          </div>
+        </div>
+      </article>
+      </div>
+    </div>
+  </section>
+
+  <footer class="hl-footer">
+    <div class="hl-container hl-footer-inner">
+      <a href="/" class="hl-brand"><img src="/assets/masshaw/masshaw-live-logo.png" alt="MASSHAW LIVE" style="height:36px;"></a>
+      <div class="hl-footer-links">
+        <a href="/">Home</a>
+        <a href="/highlights" style="color:var(--hl-neon);">Highlights</a>
+        <a href="/gallery">Gallery</a>
+        <a href="/about">About</a>
+      </div>
+      <span style="font-size:12px;color:var(--hl-muted);">© 2027 MASSHAW</span>
+    </div>
+  </footer>
+
+
+  <div class="hl-modal" id="hlModal" role="dialog" aria-modal="true" aria-label="Highlight Video Player">
+    <div class="hl-modal-box">
+      <div class="hl-modal-video-wrap">
+        <video class="hl-modal-video" id="hlModalVideo" playsinline loop></video>
+      </div>
+      <div class="hl-modal-bar">
+        <div class="hl-modal-meta">
+          <span id="hlModalCat"></span>
+          <strong id="hlModalTitle"></strong>
+        </div>
+        <div class="hl-modal-actions">
+          <button type="button" class="hl-modal-btn" id="hlModalPlay">Pause</button>
+          <button type="button" class="hl-modal-btn" id="hlModalSpeed">1x</button>
+          <button type="button" class="hl-modal-btn" id="hlModalMute">Unmute</button>
+          <button type="button" class="hl-modal-btn" id="hlModalFs">Large Screen ⛶</button>
+          <button type="button" class="hl-modal-btn" id="hlModalClose">Close ×</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      var VOL_OFF = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
+      var VOL_ON  = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+      var ICON_PAUSE = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
+      var ICON_PLAY  = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+
+      var cards = Array.from(document.querySelectorAll('.hl-card'));
+      var allVideos = Array.from(document.querySelectorAll('.hl-video'));
+      var allMuteBtns = Array.from(document.querySelectorAll('.hl-mute-btn'));
+      var allPlayBtns = Array.from(document.querySelectorAll('.hl-play-btn'));
+
+      var modal = document.getElementById('hlModal');
+      var modalVid = document.getElementById('hlModalVideo');
+      var modalTitle = document.getElementById('hlModalTitle');
+      var modalCat = document.getElementById('hlModalCat');
+      var modalPlay = document.getElementById('hlModalPlay');
+      var modalSpeed = document.getElementById('hlModalSpeed');
+      var modalMute = document.getElementById('hlModalMute');
+      var modalFs = document.getElementById('hlModalFs');
+      var modalClose = document.getElementById('hlModalClose');
+
+      function stopAllCardsExcept(activeCard) {
+        cards.forEach(function(c, i) {
+          var v = allVideos[i];
+          var pb = allPlayBtns[i];
+          var mb = allMuteBtns[i];
+          if (c !== activeCard) {
+            c.classList.remove('is-playing');
+            v.pause();
+            v.muted = true;
+            if (pb) pb.innerHTML = ICON_PLAY;
+            if (mb) {
+              mb.classList.remove('is-unmuted');
+              mb.setAttribute('aria-pressed', 'false');
+              mb.innerHTML = VOL_OFF;
+            }
+          } else {
+            c.classList.add('is-playing');
+            v.loop = true;
+            v.playsInline = true;
+            v.play().catch(function(){});
+            if (pb) pb.innerHTML = ICON_PAUSE;
+          }
+        });
+      }
+
+      // Hover on a card -> automatically stops previous video and plays hovered video
+      cards.forEach(function(card, idx) {
+        var vid = allVideos[idx];
+        var muteBtn = allMuteBtns[idx];
+        var playBtn = allPlayBtns[idx];
+        var fsBtn = card.querySelector('.hl-fs-btn');
+        var titleText = card.querySelector('.hl-title').textContent;
+        var catText = card.querySelector('.hl-cat').textContent;
+
+        card.addEventListener('mouseenter', function() {
+          if (!modal.classList.contains('is-open')) {
+            stopAllCardsExcept(card);
+          }
+        });
+
+        muteBtn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          var willUnmute = vid.muted;
+          stopAllCardsExcept(card);
+          vid.muted = !willUnmute;
+          muteBtn.classList.toggle('is-unmuted', !vid.muted);
+          muteBtn.setAttribute('aria-pressed', String(!vid.muted));
+          muteBtn.innerHTML = vid.muted ? VOL_OFF : VOL_ON;
+        });
+
+        playBtn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          if (vid.paused) {
+            stopAllCardsExcept(card);
+          } else {
+            vid.pause();
+            card.classList.remove('is-playing');
+            playBtn.innerHTML = ICON_PLAY;
+          }
+        });
+
+        function openTheater() {
+          // Stop all grid videos while modal plays
+          stopAllCardsExcept(null);
+          modalTitle.textContent = titleText;
+          modalCat.textContent = catText;
+          modalVid.src = vid.src;
+          modalVid.currentTime = vid.currentTime || 0;
+          modalVid.muted = false;
+          modalVid.playbackRate = 1;
+          modalSpeed.textContent = '1x';
+          modalMute.textContent = 'Mute';
+          modalMute.classList.add('is-active');
+          modalPlay.textContent = 'Pause';
+          modal.classList.add('is-open');
+          modalVid.play().catch(function() {
+            // Fallback to muted if browser blocks unmuted autoplay
+            modalVid.muted = true;
+            modalMute.textContent = 'Unmute';
+            modalMute.classList.remove('is-active');
+            modalVid.play().catch(function(){});
+          });
+        }
+
+        vid.addEventListener('click', openTheater);
+        fsBtn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          openTheater();
+        });
+      });
+
+      // Modal controls
+      function closeModal() {
+        modal.classList.remove('is-open');
+        modalVid.pause();
+        modalVid.removeAttribute('src');
+        modalVid.load();
+      }
+      modalClose.addEventListener('click', closeModal);
+      modal.addEventListener('click', function(e) {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
+      });
+
+      modalPlay.addEventListener('click', function() {
+        if (modalVid.paused) {
+          modalVid.play().catch(function(){});
+          modalPlay.textContent = 'Pause';
+        } else {
+          modalVid.pause();
+          modalPlay.textContent = 'Play';
+        }
+      });
+
+      var speeds = [1, 1.5, 2];
+      var speedIdx = 0;
+      modalSpeed.addEventListener('click', function() {
+        speedIdx = (speedIdx + 1) % speeds.length;
+        modalVid.playbackRate = speeds[speedIdx];
+        modalSpeed.textContent = speeds[speedIdx] + 'x';
+      });
+
+      modalMute.addEventListener('click', function() {
+        modalVid.muted = !modalVid.muted;
+        modalMute.textContent = modalVid.muted ? 'Unmute' : 'Mute';
+        modalMute.classList.toggle('is-active', !modalVid.muted);
+      });
+
+      modalFs.addEventListener('click', function() {
+        if (modalVid.requestFullscreen) modalVid.requestFullscreen();
+        else if (modalVid.webkitRequestFullscreen) modalVid.webkitRequestFullscreen();
+      });
+    })();
+  </script>
+
+<div class="ml-mob-drawer" id="mlMobDrawer" aria-label="Mobile menu">
+  <button type="button" class="ml-mob-close" id="mlMobClose" aria-label="Close menu">&times;</button>
+  <a href="/">Home</a>
+  <a href="/upcoming-events">Upcoming Events</a>
+  <a href="/highlights">Highlights</a>
+  <a href="/gallery">Gallery</a>
+  <a href="/about">About</a>
+  <a href="/contact">Contact</a>
+  <a href="https://www.district.in/events/shreya-ghoshal-the-unstoppable-india-tour-vizag-buy-tickets" target="_blank" rel="noopener" style="color:#b6ff00;">Get Tickets ↗</a>
+</div>
+<script>
+(function(){
+  var b=document.getElementById('mlMobBurger'), d=document.getElementById('mlMobDrawer'), c=document.getElementById('mlMobClose');
+  if(b&&d&&c){
+    b.addEventListener('click',function(){d.classList.add('is-open');});
+    c.addEventListener('click',function(){d.classList.remove('is-open');});
+    d.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){d.classList.remove('is-open');});});
+  }
+})();
+</script>
+</body>
+</html>

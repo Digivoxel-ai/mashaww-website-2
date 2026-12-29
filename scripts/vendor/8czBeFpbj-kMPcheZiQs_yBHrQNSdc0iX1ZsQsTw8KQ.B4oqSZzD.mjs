@@ -257,8 +257,8 @@ e(() => {
                               pixelHeight: 1080,
                               pixelWidth: 1920,
                               sizes: f?.width || `100vw`,
-                              src: `../../assets/images/QfzpqVSV8mslSkNWwoeatIEYB4.jpg`,
-                              srcSet: `../../assets/images/QfzpqVSV8mslSkNWwoeatIEYB4.jpg?scale-down-to=512&width=1920&height=1080 512w,../../assets/images/QfzpqVSV8mslSkNWwoeatIEYB4.jpg?scale-down-to=1024&width=1920&height=1080 1024w,../../assets/images/QfzpqVSV8mslSkNWwoeatIEYB4.jpg 1920w`,
+                              src: `../..//assets/masshaw/the-grand-stage.jpg`,
+                              srcSet: `../..//assets/masshaw/the-grand-stage.jpg?scale-down-to=512&width=1920&height=1080 512w,../..//assets/masshaw/the-grand-stage.jpg?scale-down-to=1024&width=1920&height=1080 1024w,../..//assets/masshaw/the-grand-stage.jpg 1920w`,
                             },
                           },
                         },
@@ -272,8 +272,8 @@ e(() => {
                             pixelHeight: 1080,
                             pixelWidth: 1920,
                             sizes: `max(${f?.width || `100vw`}, 1px)`,
-                            src: `../../assets/images/QfzpqVSV8mslSkNWwoeatIEYB4.jpg`,
-                            srcSet: `../../assets/images/QfzpqVSV8mslSkNWwoeatIEYB4.jpg?scale-down-to=512&width=1920&height=1080 512w,../../assets/images/QfzpqVSV8mslSkNWwoeatIEYB4.jpg?scale-down-to=1024&width=1920&height=1080 1024w,../../assets/images/QfzpqVSV8mslSkNWwoeatIEYB4.jpg 1920w`,
+                            src: `../..//assets/masshaw/the-grand-stage.jpg`,
+                            srcSet: `../..//assets/masshaw/the-grand-stage.jpg?scale-down-to=512&width=1920&height=1080 512w,../..//assets/masshaw/the-grand-stage.jpg?scale-down-to=1024&width=1920&height=1080 1024w,../..//assets/masshaw/the-grand-stage.jpg 1920w`,
                           },
                           className: `framer-1cj9ows`,
                           children: [
@@ -290,7 +290,7 @@ e(() => {
                                       style: {
                                         "--framer-text-color": `var(--token-914ca7eb-5a3f-4b30-91f2-b0673fccbddd, rgb(200, 90, 70))`,
                                       },
-                                      children: `THE MINDS BEHIND THE SOUND.`,
+                                      children: `CONCERT COLLABORATIONS.`,
                                     }),
                                   }),
                                   className: `framer-wedjjw`,
@@ -346,7 +346,7 @@ e(() => {
                                       "--framer-text-color": `var(--token-914ca7eb-5a3f-4b30-91f2-b0673fccbddd, rgb(154, 255, 71))`,
                                     },
                                     children: o(`strong`, {
-                                      children: `VISIONARIES. CREATORS. NOCTRA.`,
+                                      children: `MAESTROS. VOICES. MASSHAW.`,
                                     }),
                                   }),
                                 }),
@@ -513,9 +513,9 @@ e(() => {
                                             },
                                           },
                                           children: o(U, {
-                                            AIPpBULqI: `Nova`,
-                                            c69Wl4RAj: `DJ/producer`,
-                                            EnDJLeWSD: `CAIRO`,
+                                            AIPpBULqI: `A. R. RAHMAN`,
+                                            c69Wl4RAj: `Live in Concert`,
+                                            EnDJLeWSD: `HYDERABAD`,
                                             height: `100%`,
                                             id: `G7EoI6Kc0`,
                                             IjoDPOezk: e[0],
@@ -526,8 +526,8 @@ e(() => {
                                                 pixelWidth: 1690,
                                                 positionX: `50.9%`,
                                                 positionY: `26.1%`,
-                                                src: `../../assets/images/Qo1YwoXPpyf3HUsicpU5nVRHuo.jpg?width=1690&height=2460`,
-                                                srcSet: `../../assets/images/Qo1YwoXPpyf3HUsicpU5nVRHuo.jpg 703w,../../assets/images/Qo1YwoXPpyf3HUsicpU5nVRHuo.jpg?scale-down-to=2048&width=1690&height=2460 1406w,../../assets/images/Qo1YwoXPpyf3HUsicpU5nVRHuo.jpg?width=1690&height=2460 1690w`,
+                                                src: `../..//assets/masshaw/artist-rahman.webp`,
+                                                srcSet: `../..//assets/masshaw/artist-rahman.webp 703w,../..//assets/masshaw/artist-rahman.webp?scale-down-to=2048&width=1690&height=2460 1406w,../..//assets/masshaw/artist-rahman.webp 1690w`,
                                               },
                                               ``
                                             ),
@@ -547,7 +547,7 @@ e(() => {
                                 links: [
                                   {
                                     href: {
-                                      pathVariables: { WQVpIM6vK: `kayo` },
+                                      pathVariables: { WQVpIM6vK: `ILAIYARAAJA` },
                                       unresolvedPathSlugs: {
                                         WQVpIM6vK: {
                                           collectionId: `amDPEnHnW`,
@@ -560,7 +560,7 @@ e(() => {
                                   },
                                   {
                                     href: {
-                                      pathVariables: { WQVpIM6vK: `kayo` },
+                                      pathVariables: { WQVpIM6vK: `ILAIYARAAJA` },
                                       unresolvedPathSlugs: {
                                         WQVpIM6vK: {
                                           collectionId: `amDPEnHnW`,
@@ -573,7 +573,7 @@ e(() => {
                                   },
                                   {
                                     href: {
-                                      pathVariables: { WQVpIM6vK: `kayo` },
+                                      pathVariables: { WQVpIM6vK: `ILAIYARAAJA` },
                                       unresolvedPathSlugs: {
                                         WQVpIM6vK: {
                                           collectionId: `amDPEnHnW`,
@@ -618,8 +618,8 @@ e(() => {
                                                   pixelWidth: 1752,
                                                   positionX: `0%`,
                                                   positionY: `0%`,
-                                                  src: `../../assets/images/AuGTB8IGfgZesDAcBe6wlEmoU5M.jpg?width=1752&height=2432`,
-                                                  srcSet: `../../assets/images/AuGTB8IGfgZesDAcBe6wlEmoU5M.jpg 737w,../../assets/images/AuGTB8IGfgZesDAcBe6wlEmoU5M.jpg?scale-down-to=2048&width=1752&height=2432 1475w,../../assets/images/AuGTB8IGfgZesDAcBe6wlEmoU5M.jpg?width=1752&height=2432 1752w`,
+                                                  src: `../..//assets/masshaw/artist-ilaiyaraaja.webp`,
+                                                  srcSet: `../..//assets/masshaw/artist-ilaiyaraaja.webp 737w,../..//assets/masshaw/artist-ilaiyaraaja.webp?scale-down-to=2048&width=1752&height=2432 1475w,../..//assets/masshaw/artist-ilaiyaraaja.webp 1752w`,
                                                 },
                                                 ``
                                               ),
@@ -628,9 +628,9 @@ e(() => {
                                             },
                                           },
                                           children: o(U, {
-                                            AIPpBULqI: `KAYO`,
-                                            c69Wl4RAj: `DJ/producer`,
-                                            EnDJLeWSD: `Berlin`,
+                                            AIPpBULqI: `ILAIYARAAJA`,
+                                            c69Wl4RAj: `Live in Concert`,
+                                            EnDJLeWSD: `GOA`,
                                             height: `100%`,
                                             id: `BkEeBYyNJ`,
                                             IjoDPOezk: e[0],
@@ -641,8 +641,8 @@ e(() => {
                                                 pixelWidth: 1752,
                                                 positionX: `51.5%`,
                                                 positionY: `30.8%`,
-                                                src: `../../assets/images/AuGTB8IGfgZesDAcBe6wlEmoU5M.jpg?width=1752&height=2432`,
-                                                srcSet: `../../assets/images/AuGTB8IGfgZesDAcBe6wlEmoU5M.jpg 737w,../../assets/images/AuGTB8IGfgZesDAcBe6wlEmoU5M.jpg?scale-down-to=2048&width=1752&height=2432 1475w,../../assets/images/AuGTB8IGfgZesDAcBe6wlEmoU5M.jpg?width=1752&height=2432 1752w`,
+                                                src: `../..//assets/masshaw/artist-ilaiyaraaja.webp`,
+                                                srcSet: `../..//assets/masshaw/artist-ilaiyaraaja.webp 737w,../..//assets/masshaw/artist-ilaiyaraaja.webp?scale-down-to=2048&width=1752&height=2432 1475w,../..//assets/masshaw/artist-ilaiyaraaja.webp 1752w`,
                                               },
                                               ``
                                             ),
@@ -732,9 +732,9 @@ e(() => {
                                             },
                                           },
                                           children: o(U, {
-                                            AIPpBULqI: `MIRA`,
-                                            c69Wl4RAj: `DJ/producer`,
-                                            EnDJLeWSD: `Amsterdam`,
+                                            AIPpBULqI: `SHREYA GHOSHAL`,
+                                            c69Wl4RAj: `Live in Concert`,
+                                            EnDJLeWSD: `VISAKHAPATNAM`,
                                             height: `100%`,
                                             id: `zrcYO1osb`,
                                             IjoDPOezk: e[0],
@@ -745,8 +745,8 @@ e(() => {
                                                 pixelWidth: 1728,
                                                 positionX: `52.5%`,
                                                 positionY: `22.9%`,
-                                                src: `../../assets/images/wZrXHZVY4xM9vVybLAW5LIPc.jpg?width=1728&height=2472`,
-                                                srcSet: `../../assets/images/wZrXHZVY4xM9vVybLAW5LIPc.jpg 715w,../../assets/images/wZrXHZVY4xM9vVybLAW5LIPc.jpg?scale-down-to=2048&width=1728&height=2472 1431w,../../assets/images/wZrXHZVY4xM9vVybLAW5LIPc.jpg?width=1728&height=2472 1728w`,
+                                                src: `../..//assets/masshaw/artist-shreya.webp`,
+                                                srcSet: `../..//assets/masshaw/artist-shreya.webp 715w,../..//assets/masshaw/artist-shreya.webp?scale-down-to=2048&width=1728&height=2472 1431w,../..//assets/masshaw/artist-shreya.webp 1728w`,
                                               },
                                               ``
                                             ),
@@ -836,9 +836,9 @@ e(() => {
                                             },
                                           },
                                           children: o(U, {
-                                            AIPpBULqI: `Alex`,
-                                            c69Wl4RAj: `DJ/producer`,
-                                            EnDJLeWSD: `London`,
+                                            AIPpBULqI: `SUNBURN RELOAD`,
+                                            c69Wl4RAj: `Live in Concert`,
+                                            EnDJLeWSD: `HYDERABAD`,
                                             height: `100%`,
                                             id: `nTA5PMObH`,
                                             IjoDPOezk: e[0],
@@ -849,8 +849,8 @@ e(() => {
                                                 pixelWidth: 1690,
                                                 positionX: `56.4%`,
                                                 positionY: `29.4%`,
-                                                src: `../../assets/images/eGjP5QAqUZUsutinQH7y6dxIE8.jpg?width=1690&height=2460`,
-                                                srcSet: `../../assets/images/eGjP5QAqUZUsutinQH7y6dxIE8.jpg 703w,../../assets/images/eGjP5QAqUZUsutinQH7y6dxIE8.jpg?scale-down-to=2048&width=1690&height=2460 1406w,../../assets/images/eGjP5QAqUZUsutinQH7y6dxIE8.jpg?width=1690&height=2460 1690w`,
+                                                src: `../..//assets/masshaw/ali-khadar-portrait.webp`,
+                                                srcSet: `../..//assets/masshaw/ali-khadar-portrait.webp 703w,../..//assets/masshaw/ali-khadar-portrait.webp?scale-down-to=2048&width=1690&height=2460 1406w,../..//assets/masshaw/ali-khadar-portrait.webp 1690w`,
                                               },
                                               ``
                                             ),
@@ -908,14 +908,14 @@ e(() => {
                                         className: `framer-styles-preset-14kbhic`,
                                         "data-styles-preset": `JSJpXdoFj`,
                                         dir: `auto`,
-                                        children: `THROUGH OUR`,
+                                        children: `FROM OUR`,
                                       }),
                                       a(`h1`, {
                                         className: `framer-styles-preset-14kbhic`,
                                         "data-styles-preset": `JSJpXdoFj`,
                                         dir: `auto`,
                                         children: [
-                                          `EYES`,
+                                          `ARCHIVE`,
                                           o(`span`, {
                                             style: {
                                               "--framer-text-color": `var(--token-914ca7eb-5a3f-4b30-91f2-b0673fccbddd, rgb(154, 255, 71))`,
@@ -1025,8 +1025,8 @@ e(() => {
                               pixelHeight: 1536,
                               pixelWidth: 2752,
                               sizes: f?.width || `100vw`,
-                              src: `../../assets/images/9ByI9enlYD124dfuknkrXQkT7w.jpg?width=2752&height=1536`,
-                              srcSet: `../../assets/images/9ByI9enlYD124dfuknkrXQkT7w.jpg?scale-down-to=512&width=2752&height=1536 512w,../../assets/images/9ByI9enlYD124dfuknkrXQkT7w.jpg?scale-down-to=1024&width=2752&height=1536 1024w,../../assets/images/9ByI9enlYD124dfuknkrXQkT7w.jpg 2048w,../../assets/images/9ByI9enlYD124dfuknkrXQkT7w.jpg?width=2752&height=1536 2752w`,
+                              src: `../..//assets/masshaw/about-band.webp`,
+                              srcSet: `../..//assets/masshaw/about-band.webp?scale-down-to=512&width=2752&height=1536 512w,../..//assets/masshaw/about-band.webp?scale-down-to=1024&width=2752&height=1536 1024w,../..//assets/masshaw/about-band.webp 2048w,../..//assets/masshaw/about-band.webp 2752w`,
                             },
                           },
                           NkZxuya_Y: {
@@ -1039,8 +1039,8 @@ e(() => {
                               pixelHeight: 1536,
                               pixelWidth: 2752,
                               sizes: f?.width || `100vw`,
-                              src: `../../assets/images/9ByI9enlYD124dfuknkrXQkT7w.jpg?width=2752&height=1536`,
-                              srcSet: `../../assets/images/9ByI9enlYD124dfuknkrXQkT7w.jpg?scale-down-to=512&width=2752&height=1536 512w,../../assets/images/9ByI9enlYD124dfuknkrXQkT7w.jpg?scale-down-to=1024&width=2752&height=1536 1024w,../../assets/images/9ByI9enlYD124dfuknkrXQkT7w.jpg 2048w,../../assets/images/9ByI9enlYD124dfuknkrXQkT7w.jpg?width=2752&height=1536 2752w`,
+                              src: `../..//assets/masshaw/about-band.webp`,
+                              srcSet: `../..//assets/masshaw/about-band.webp?scale-down-to=512&width=2752&height=1536 512w,../..//assets/masshaw/about-band.webp?scale-down-to=1024&width=2752&height=1536 1024w,../..//assets/masshaw/about-band.webp 2048w,../..//assets/masshaw/about-band.webp 2752w`,
                             },
                           },
                         },
@@ -1054,8 +1054,8 @@ e(() => {
                             pixelHeight: 1536,
                             pixelWidth: 2752,
                             sizes: f?.width || `100vw`,
-                            src: `../../assets/images/9ByI9enlYD124dfuknkrXQkT7w.jpg?width=2752&height=1536`,
-                            srcSet: `../../assets/images/9ByI9enlYD124dfuknkrXQkT7w.jpg?scale-down-to=512&width=2752&height=1536 512w,../../assets/images/9ByI9enlYD124dfuknkrXQkT7w.jpg?scale-down-to=1024&width=2752&height=1536 1024w,../../assets/images/9ByI9enlYD124dfuknkrXQkT7w.jpg 2048w,../../assets/images/9ByI9enlYD124dfuknkrXQkT7w.jpg?width=2752&height=1536 2752w`,
+                            src: `../..//assets/masshaw/about-band.webp`,
+                            srcSet: `../..//assets/masshaw/about-band.webp?scale-down-to=512&width=2752&height=1536 512w,../..//assets/masshaw/about-band.webp?scale-down-to=1024&width=2752&height=1536 1024w,../..//assets/masshaw/about-band.webp 2048w,../..//assets/masshaw/about-band.webp 2752w`,
                           },
                           className: `framer-ibolem`,
                           "data-framer-name": `BG Image`,
@@ -1103,7 +1103,7 @@ e(() => {
                                                 "data-styles-preset": `JSJpXdoFj`,
                                                 dir: `auto`,
                                                 children: [
-                                                  `NOCTRA`,
+                                                  `MASSHAW`,
                                                   o(`span`, {
                                                     style: {
                                                       "--framer-text-color": `var(--token-914ca7eb-5a3f-4b30-91f2-b0673fccbddd, rgb(154, 255, 71))`,
@@ -1132,7 +1132,7 @@ e(() => {
                                               "data-styles-preset": `dLBf9J5bU`,
                                               dir: `auto`,
                                               children: [
-                                                `NOCTRA is an independent nightlife`,
+                                                `MASSHAW is an independent nightlife`,
                                                 o(`br`, {}),
                                                 `collective built around music,`,
                                               ],
@@ -1198,7 +1198,7 @@ e(() => {
                                             style: {
                                               "--framer-text-color": `var(--token-914ca7eb-5a3f-4b30-91f2-b0673fccbddd, rgb(154, 255, 71))`,
                                             },
-                                            children: `NO RULES.`,
+                                            children: `CONCERTS.`,
                                           }),
                                           o(`h1`, {
                                             className: `framer-styles-preset-f84m8b`,
@@ -1207,7 +1207,7 @@ e(() => {
                                             style: {
                                               "--framer-text-color": `var(--token-914ca7eb-5a3f-4b30-91f2-b0673fccbddd, rgb(154, 255, 71))`,
                                             },
-                                            children: `NO ROUTINE.`,
+                                            children: `FESTIVALS.`,
                                           }),
                                           o(`h1`, {
                                             className: `framer-styles-preset-f84m8b`,
@@ -1216,7 +1216,7 @@ e(() => {
                                             style: {
                                               "--framer-text-color": `var(--token-914ca7eb-5a3f-4b30-91f2-b0673fccbddd, rgb(154, 255, 71))`,
                                             },
-                                            children: `NO SLEEP.`,
+                                            children: `MAHA NAVRATRI 2022.`,
                                           }),
                                         ],
                                       }),
@@ -1481,7 +1481,7 @@ e(() => {
                                     links: [
                                       {
                                         href: {
-                                          pathVariables: { j5B6EdFcY: `noctra-024` },
+                                          pathVariables: { j5B6EdFcY: `masshaw-024` },
                                           unresolvedPathSlugs: {
                                             j5B6EdFcY: {
                                               collectionId: `FeHC8_bnS`,
@@ -1494,7 +1494,7 @@ e(() => {
                                       },
                                       {
                                         href: {
-                                          pathVariables: { j5B6EdFcY: `noctra-024` },
+                                          pathVariables: { j5B6EdFcY: `masshaw-024` },
                                           unresolvedPathSlugs: {
                                             j5B6EdFcY: {
                                               collectionId: `FeHC8_bnS`,
@@ -1507,7 +1507,7 @@ e(() => {
                                       },
                                       {
                                         href: {
-                                          pathVariables: { j5B6EdFcY: `noctra-024` },
+                                          pathVariables: { j5B6EdFcY: `masshaw-024` },
                                           unresolvedPathSlugs: {
                                             j5B6EdFcY: {
                                               collectionId: `FeHC8_bnS`,
@@ -1568,7 +1568,7 @@ e(() => {
                                               children: o(F, {
                                                 dgroMrUvV: `var(--token-914ca7eb-5a3f-4b30-91f2-b0673fccbddd, rgb(233, 240, 86))`,
                                                 EW3uMFtQq: `var(--token-8fd54f50-bedb-437c-8f4a-a55f910f3b8a, rgb(242, 241, 237))`,
-                                                GooMqzmQk: `EXPLORE THE NIGHT `,
+                                                GooMqzmQk: `VIEW NEXT SHOW `,
                                                 height: `100%`,
                                                 id: `z0lpAkmG9`,
                                                 IqENGdYIC: `var(--token-bfeeed00-ba1d-4bff-9fe6-7dffa0b0429a, rgb(8, 8, 8))`,

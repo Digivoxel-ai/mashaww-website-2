@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Upcoming Events | MASSHAW LIVE, Hyderabad</title>
+  <meta name="description" content="Explore upcoming live concerts, tours, and events from MASSHAW LIVE across India.">
+  <link rel="icon" href="/assets/masshaw/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap">
+  <style>
+    :root {
+      --ue-bg: #050806;
+      --ue-surface: #0a0f0b;
+      --ue-neon: #b6ff00;
+      --ue-border: rgba(255, 255, 255, 0.12);
+      --ue-border-neon: rgba(182, 255, 0, 0.45);
+      --ue-muted: #a5a5a5;
+    }
+    html { scroll-padding-top: 96px; }
+    html, body {
+      background: var(--ue-bg);
+      color: #fff;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    .ue-container { max-width: 1440px; width: 100%; margin: 0 auto; padding: 0 28px; }
+    .ue-accent { color: var(--ue-neon); }
+
+    /* Fixed 1440px Navbar matching all pages */
+    .ue-nav-outer {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 9990;
+      padding: 12px 28px 18px;
+      background: linear-gradient(180deg, rgba(5, 8, 6, 0.98) 0%, rgba(5, 8, 6, 0.90) 68%, rgba(5, 8, 6, 0) 100%);
+      pointer-events: none;
+    }
+    .ue-nav {
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 9px 18px 9px 20px;
+      border-radius: 12px;
+      background: rgba(8, 12, 9, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      pointer-events: auto;
+    }
+    .ue-nav-left { display: flex; align-items: center; gap: 18px; }
+    .ue-brand img { height: 36px; width: auto; display: block; }
+    .ue-nav-divider { width: 1px; height: 24px; background: rgba(255, 255, 255, 0.18); }
+    .ue-nav-links {
+      display: flex; align-items: center; gap: 32px;
+      list-style: none; margin: 0; padding: 0;
+    }
+    .ue-nav-links a {
+      color: rgba(255, 255, 255, 0.88);
+      text-decoration: none;
+      font-size: 13px; font-weight: 600;
+      letter-spacing: 0.09em; text-transform: uppercase;
+      padding: 4px 0; position: relative;
+    }
+    .ue-nav-links a.is-active, .ue-nav-links a:hover { color: var(--ue-neon); }
+    .ue-btn-tickets {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--ue-neon); color: #050806;
+      text-decoration: none; font-size: 12.5px; font-weight: 800;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 8px 14px; border-radius: 8px; white-space: nowrap;
+    }
+
+    /* Hero */
+    .ue-hero {
+      position: relative;
+      overflow: hidden;
+      padding: 118px 0 42px;
+      border-bottom: 1px solid rgba(182, 255, 0, 0.22);
+      background: #050806;
+    }
+    .ue-hero-lights {
+      position: absolute;
+      top: 58px;
+      left: 0;
+      right: 0;
+      width: 100%;
+      height: calc(100% - 58px);
+      object-fit: cover;
+      object-position: right top;
+      mix-blend-mode: screen;
+      opacity: 0.95;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .ue-hero .ue-container { position: relative; z-index: 2; }
+    .ue-eyebrow { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .ue-slashes { display: inline-flex; gap: 3px; }
+    .ue-slashes span { width: 6px; height: 15px; background: var(--ue-neon); transform: skewX(-18deg); display: inline-block; }
+    .ue-pill {
+      padding: 4px 11px; border-radius: 6px;
+      border: 1px solid var(--ue-border); background: rgba(10, 15, 11, 0.75);
+      font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+    }
+    .ue-title {
+      margin: 0 0 10px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 5.2vw, 4.6rem);
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      line-height: 0.94; text-transform: uppercase;
+    }
+    .ue-sub {
+      margin: 0;
+      max-width: 640px;
+      color: var(--ue-muted);
+      font-size: 15.5px;
+      line-height: 1.6;
+    }
+
+    /* Section */
+    .ue-section { padding: 54px 0 36px; }
+    .ue-group-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .ue-group-kicker {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ue-neon);
+      margin-bottom: 6px;
+    }
+    .ue-group-title {
+      margin: 0;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 3.2vw, 2.75rem);
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      line-height: 0.98;
+    }
+
+    /* Cards grid */
+    .ue-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .ue-card {
+      background: var(--ue-surface);
+      border: 1px solid var(--ue-border-neon);
+      border-radius: 16px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(190px, 42%) 1fr;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .ue-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--ue-neon);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55), 0 0 26px rgba(182, 255, 0, 0.12);
+    }
+    .ue-poster {
+      position: relative;
+      background: #070b08;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+    }
+    .ue-poster img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .ue-body {
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .ue-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      width: fit-content;
+    }
+    .ue-status.is-tickets {
+      background: rgba(182, 255, 0, 0.14);
+      border: 1px solid rgba(182, 255, 0, 0.45);
+      color: var(--ue-neon);
+    }
+    .ue-status.is-soon {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #e5e5e5;
+    }
+    .ue-status-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--ue-neon);
+    }
+    .ue-card-title {
+      margin: 10px 0 6px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.9rem;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      line-height: 1.02;
+    }
+    .ue-meta {
+      list-style: none;
+      margin: 12px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 7px;
+      font-size: 13.5px;
+      color: #d6dbd7;
+    }
+    .ue-meta li strong {
+      color: var(--ue-muted);
+      font-weight: 600;
+      margin-right: 6px;
+    }
+    .ue-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 6px;
+    }
+    .ue-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: var(--ue-neon);
+      color: #050806;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .ue-btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .ue-btn-ghost:hover { border-color: var(--ue-neon); color: var(--ue-neon); }
+
+    /* Announced card (no poster) */
+    .ue-announced-card {
+      background: var(--ue-surface);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .ue-date-badge {
+      min-width: 92px;
+      padding: 14px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--ue-border-neon);
+      background: rgba(182, 255, 0, 0.08);
+      text-align: center;
+    }
+    .ue-date-badge strong {
+      display: block;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.85rem;
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      line-height: 1;
+      color: var(--ue-neon);
+    }
+    .ue-date-badge span {
+      display: block;
+      margin-top: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #d6dbd7;
+    }
+
+    /* Closing CTA */
+    .ue-cta-band {
+      margin: 44px 0 64px;
+      padding: 36px 32px;
+      border-radius: 16px;
+      border: 1px solid var(--ue-border-neon);
+      background: radial-gradient(60% 100% at 85% 50%, rgba(182, 255, 0, 0.12), rgba(10, 15, 11, 0.96));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .ue-cta-band h2 {
+      margin: 0 0 6px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 3.2vw, 2.75rem);
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+    .ue-cta-band p { margin: 0; color: var(--ue-muted); font-size: 14.5px; }
+
+    /* Footer */
+    .ue-footer {
+      border-top: 1px solid var(--ue-border);
+      padding: 30px 0 38px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .ue-footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 12.5px;
+    }
+    .ue-footer-links a { color: var(--ue-muted); text-decoration: none; }
+    .ue-footer-links a:hover { color: var(--ue-neon); }
+
+    @media (max-width: 1020px) {
+      .ue-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .ue-nav-links, .ue-nav-divider { display: none; }
+      .ue-card { grid-template-columns: 1fr; }
+      .ue-poster { aspect-ratio: 4 / 5; max-height: 420px; }
+    }
+  
+/* Unified Responsive Mobile Nav & Overflow Guard */
+html, body { overflow-x: hidden; max-width: 100%; }
+.ml-mob-right { display: flex; align-items: center; gap: 10px; }
+.ml-mob-burger {
+  display: none;
+  width: 38px; height: 38px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(12,17,13,0.9);
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+}
+.ml-mob-drawer {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  background: rgba(5,8,6,0.97);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: 24px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+}
+.ml-mob-drawer.is-open { display: flex; }
+.ml-mob-drawer a {
+  color: #fff;
+  text-decoration: none;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 32px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.ml-mob-drawer a:hover { color: #b6ff00; }
+.ml-mob-close {
+  position: absolute;
+  top: 18px; right: 20px;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.22);
+  background: transparent;
+  color: #fff;
+  font-size: 24px;
+  cursor: pointer;
+}
+@media (max-width: 860px) {
+  .hl-nav-links, .hl-nav-divider,
+  .gl-nav-links, .gl-nav-divider,
+  .ct-nav-links, .ct-nav-divider,
+  .ue-nav-links, .ue-nav-divider { display: none !important; }
+  .ml-mob-burger { display: inline-flex; }
+}
+@media (max-width: 600px) {
+  .hl-nav-outer, .gl-nav-outer, .ct-nav-outer, .ue-nav-outer { padding: 8px 12px 12px !important; }
+  .hl-nav, .gl-nav, .ct-nav, .ue-nav { padding: 8px 12px !important; gap: 8px !important; }
+  .hl-brand img, .gl-brand img, .ct-brand img, .ue-brand img { height: 28px !important; }
+  .hl-btn-tickets, .gl-btn-tickets, .ct-btn-tickets, .ue-btn-tickets { padding: 7px 10px !important; font-size: 11px !important; }
+  .hl-container, .gl-container, .ct-wrap, .ue-container { padding-left: 16px !important; padding-right: 16px !important; }
+}
+</style>
+</head>
+<body>
+  <div class="ue-nav-outer">
+    <nav class="ue-nav" aria-label="Primary navigation">
+      <div class="ue-nav-left">
+        <a href="/" class="ue-brand" aria-label="MASSHAW LIVE Home">
+          <img src="/assets/masshaw/masshaw-live-logo.png" alt="MASSHAW LIVE">
+        </a>
+        <div class="ue-nav-divider" aria-hidden="true"></div>
+        <ul class="ue-nav-links">
+          <li><a href="/">HOME</a></li>
+          <li><a href="/highlights">HIGHLIGHTS</a></li>
+          <li><a href="/gallery">GALLERY</a></li>
+          <li><a href="/about">ABOUT</a></li>
+        </ul>
+      </div>
+      <div class="ml-mob-right"><a href="https://www.district.in/events/shreya-ghoshal-the-unstoppable-india-tour-vizag-buy-tickets" target="_blank" rel="noopener" class="ue-btn-tickets">GET TICKETS ↗</a><button type="button" class="ml-mob-burger" id="mlMobBurger" aria-label="Open menu">☰</button></div>
+    </nav>
+  </div>
+
+  <header class="ue-hero">
+    <img src="/assets/masshaw/gallery-hero-lights.jpg" alt="" class="ue-hero-lights" aria-hidden="true">
+    <div class="ue-container">
+      <div class="ue-eyebrow">
+        <span class="ue-slashes" aria-hidden="true"><span></span><span></span></span>
+        <span class="ue-pill">3 UPCOMING EVENTS · 2027</span>
+      </div>
+      <h1 class="ue-title">UPCOMING <span class="ue-accent">SHOWS.</span></h1>
+      <p class="ue-sub">Confirmed concerts, tours, and live entertainment dates across India. Book official tickets directly through authorised ticketing partners.</p>
+    </div>
+  </header>
+
+  <main class="ue-container">
+    <section class="ue-section" aria-label="Shreya Ghoshal — The Unstoppable India Tour">
+      <div class="ue-group-head">
+        <div>
+          <div class="ue-group-kicker">THE UNSTOPPABLE INDIA TOUR</div>
+          <h2 class="ue-group-title">SHREYA GHOSHAL <span class="ue-accent">LIVE</span></h2>
+        </div>
+        <span style="font-size:13px;color:var(--ue-muted);">Organised by BAE / Before Anyone Else</span>
+      </div>
+
+      <div class="ue-grid">
+        <article class="ue-card">
+          <div class="ue-poster">
+            <img src="/assets/images/about-events/shreya-ghoshal-vizag.webp" alt="Official poster for Shreya Ghoshal’s The Unstoppable India Tour at Indira Priya Darshini Stadium, Visakhapatnam, on 23 January 2027" width="701" height="880">
+          </div>
+          <div class="ue-body">
+            <div>
+              <span class="ue-status is-tickets"><span class="ue-status-dot"></span> TICKETS AVAILABLE</span>
+              <h3 class="ue-card-title">Shreya Ghoshal Live in Vizag</h3>
+              <ul class="ue-meta">
+                <li><strong>Date:</strong> 23 January 2027</li>
+                <li><strong>Venue:</strong> Indira Priya Darshini Stadium</li>
+                <li><strong>City:</strong> Visakhapatnam</li>
+                <li><strong>Organiser:</strong> BAE / Before Anyone Else</li>
+              </ul>
+            </div>
+            <div class="ue-actions">
+              <a href="https://www.district.in/events/shreya-ghoshal-the-unstoppable-india-tour-vizag-buy-tickets" target="_blank" rel="noopener" class="ue-btn-primary">Book on District ↗</a>
+              <a href="https://www.shreyaghoshal.com/" target="_blank" rel="noopener" class="ue-btn-ghost">Official Site ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="ue-card">
+          <div class="ue-poster">
+            <img src="/assets/images/about-events/shreya-ghoshal-hyderabad-1122.webp" alt="Official poster for Shreya Ghoshal’s The Unstoppable India Tour at Gachibowli Stadium, Hyderabad, on 20 February 2027" width="1122" height="1402">
+          </div>
+          <div class="ue-body">
+            <div>
+              <span class="ue-status is-tickets"><span class="ue-status-dot"></span> TICKETS AVAILABLE</span>
+              <h3 class="ue-card-title">Shreya Ghoshal Live in Hyderabad</h3>
+              <ul class="ue-meta">
+                <li><strong>Date:</strong> 20 February 2027</li>
+                <li><strong>Venue:</strong> Gachibowli Stadium</li>
+                <li><strong>City:</strong> Hyderabad</li>
+                <li><strong>Organiser:</strong> BAE / Before Anyone Else</li>
+              </ul>
+            </div>
+            <div class="ue-actions">
+              <a href="https://www.district.in/events/shreya-ghoshal-the-unstoppable-india-tour-hyderabad-buy-tickets" target="_blank" rel="noopener" class="ue-btn-primary">Book on District ↗</a>
+              <a href="https://www.shreyaghoshal.com/" target="_blank" rel="noopener" class="ue-btn-ghost">Official Site ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="ue-section" style="padding-top:18px;" aria-label="Announced Upcoming Events">
+      <div class="ue-group-head">
+        <div>
+          <div class="ue-group-kicker">ANNOUNCED</div>
+          <h2 class="ue-group-title">UPCOMING <span class="ue-accent">FINALE</span></h2>
+        </div>
+      </div>
+
+      <article class="ue-announced-card">
+        <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;flex:1;min-width:260px;">
+          <div class="ue-date-badge">
+            <strong>JAN</strong>
+            <span>2027</span>
+          </div>
+          <div>
+            <span class="ue-status is-soon">COMING SOON</span>
+            <h3 class="ue-card-title" style="margin-top:8px;">Femina Miss India Telangana 2027: State Finale</h3>
+            <p style="margin:4px 0 0;color:var(--ue-muted);font-size:13.5px;">
+              Telangana · Organiser: Femina Miss India Telangana · <span style="color:#d6dbd7;">MASSHAW LIVE was Mega Auditions Gifting Partner (20 December 2026)</span>
+            </p>
+          </div>
+        </div>
+        <div class="ue-actions">
+          <a href="https://www.feminamissindiatelangana.com/" target="_blank" rel="noopener" class="ue-btn-ghost">Official Website ↗</a>
+        </div>
+      </article>
+    </section>
+
+    <div class="ue-cta-band">
+      <div>
+        <h2>PLANNING A LIVE SHOW OR <span class="ue-accent">BRAND ACTIVATION?</span></h2>
+        <p>Partner with MASSHAW for concert collaborations, event production, and outreach across India.</p>
+      </div>
+      <a href="/contact" class="ue-btn-primary">Start a project ↗</a>
+    </div>
+
+    <footer class="ue-footer">
+      <a href="/" aria-label="MASSHAW LIVE Home"><img src="/assets/masshaw/masshaw-live-logo.png" alt="MASSHAW LIVE" style="height:34px;width:auto;display:block;"></a>
+      <div class="ue-footer-links">
+        <a href="/">Home</a>
+        <a href="/highlights">Highlights</a>
+        <a href="/gallery">Gallery</a>
+        <a href="/upcoming-events">Upcoming Events</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+      </div>
+      <span style="font-size:12px;color:var(--ue-muted);">© 2027 MASSHAW</span>
+    </footer>
+  </main>
+
+<div class="ml-mob-drawer" id="mlMobDrawer" aria-label="Mobile menu">
+  <button type="button" class="ml-mob-close" id="mlMobClose" aria-label="Close menu">&times;</button>
+  <a href="/">Home</a>
+  <a href="/upcoming-events">Upcoming Events</a>
+  <a href="/highlights">Highlights</a>
+  <a href="/gallery">Gallery</a>
+  <a href="/about">About</a>
+  <a href="/contact">Contact</a>
+  <a href="https://www.district.in/events/shreya-ghoshal-the-unstoppable-india-tour-vizag-buy-tickets" target="_blank" rel="noopener" style="color:#b6ff00;">Get Tickets ↗</a>
+</div>
+<script>
+(function(){
+  var b=document.getElementById('mlMobBurger'), d=document.getElementById('mlMobDrawer'), c=document.getElementById('mlMobClose');
+  if(b&&d&&c){
+    b.addEventListener('click',function(){d.classList.add('is-open');});
+    c.addEventListener('click',function(){d.classList.remove('is-open');});
+    d.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){d.classList.remove('is-open');});});
+  }
+})();
+</script>
+</body>
+</html>

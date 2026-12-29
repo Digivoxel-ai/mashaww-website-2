@@ -1396,8 +1396,8 @@ e(() => {
                           pixelHeight: 1536,
                           pixelWidth: 2752,
                           sizes: m?.width || `100vw`,
-                          src: `../../assets/images/9ByI9enlYD124dfuknkrXQkT7w.jpg?width=2752&height=1536`,
-                          srcSet: `../../assets/images/9ByI9enlYD124dfuknkrXQkT7w.jpg?scale-down-to=512&width=2752&height=1536 512w,../../assets/images/9ByI9enlYD124dfuknkrXQkT7w.jpg?scale-down-to=1024&width=2752&height=1536 1024w,../../assets/images/9ByI9enlYD124dfuknkrXQkT7w.jpg 2048w,../../assets/images/9ByI9enlYD124dfuknkrXQkT7w.jpg?width=2752&height=1536 2752w`,
+                          src: `../..//assets/masshaw/about-band.webp`,
+                          srcSet: `../..//assets/masshaw/about-band.webp?scale-down-to=512&width=2752&height=1536 512w,../..//assets/masshaw/about-band.webp?scale-down-to=1024&width=2752&height=1536 1024w,../..//assets/masshaw/about-band.webp 2048w,../..//assets/masshaw/about-band.webp 2752w`,
                         },
                         className: `framer-1do85li`,
                         "data-framer-name": `BG Image`,
@@ -1445,7 +1445,7 @@ e(() => {
                                               "data-styles-preset": `JSJpXdoFj`,
                                               dir: `auto`,
                                               children: [
-                                                `NOCTRA`,
+                                                `MASSHAW`,
                                                 s(`span`, {
                                                   style: {
                                                     "--framer-text-color": `var(--token-914ca7eb-5a3f-4b30-91f2-b0673fccbddd, rgb(154, 255, 71))`,
@@ -1474,7 +1474,7 @@ e(() => {
                                             "data-styles-preset": `dLBf9J5bU`,
                                             dir: `auto`,
                                             children: [
-                                              `NOCTRA is an independent nightlife`,
+                                              `MASSHAW is an independent nightlife`,
                                               s(`br`, {}),
                                               `collective built around music,`,
                                             ],
@@ -1540,7 +1540,7 @@ e(() => {
                                           style: {
                                             "--framer-text-color": `var(--token-914ca7eb-5a3f-4b30-91f2-b0673fccbddd, rgb(154, 255, 71))`,
                                           },
-                                          children: `NO RULES.`,
+                                          children: `CONCERTS.`,
                                         }),
                                         s(`h1`, {
                                           className: `framer-styles-preset-f84m8b`,
@@ -1549,7 +1549,7 @@ e(() => {
                                           style: {
                                             "--framer-text-color": `var(--token-914ca7eb-5a3f-4b30-91f2-b0673fccbddd, rgb(154, 255, 71))`,
                                           },
-                                          children: `NO ROUTINE.`,
+                                          children: `FESTIVALS.`,
                                         }),
                                         s(`h1`, {
                                           className: `framer-styles-preset-f84m8b`,
@@ -1558,7 +1558,7 @@ e(() => {
                                           style: {
                                             "--framer-text-color": `var(--token-914ca7eb-5a3f-4b30-91f2-b0673fccbddd, rgb(154, 255, 71))`,
                                           },
-                                          children: `NO SLEEP.`,
+                                          children: `MAHA NAVRATRI 2022.`,
                                         }),
                                       ],
                                     }),
@@ -1822,7 +1822,7 @@ e(() => {
                                     links: [
                                       {
                                         href: {
-                                          pathVariables: { j5B6EdFcY: `noctra-024` },
+                                          pathVariables: { j5B6EdFcY: `masshaw-024` },
                                           unresolvedPathSlugs: {
                                             j5B6EdFcY: {
                                               collectionId: `FeHC8_bnS`,
@@ -1835,7 +1835,7 @@ e(() => {
                                       },
                                       {
                                         href: {
-                                          pathVariables: { j5B6EdFcY: `noctra-024` },
+                                          pathVariables: { j5B6EdFcY: `masshaw-024` },
                                           unresolvedPathSlugs: {
                                             j5B6EdFcY: {
                                               collectionId: `FeHC8_bnS`,
@@ -1848,7 +1848,7 @@ e(() => {
                                       },
                                       {
                                         href: {
-                                          pathVariables: { j5B6EdFcY: `noctra-024` },
+                                          pathVariables: { j5B6EdFcY: `masshaw-024` },
                                           unresolvedPathSlugs: {
                                             j5B6EdFcY: {
                                               collectionId: `FeHC8_bnS`,
@@ -1908,7 +1908,7 @@ e(() => {
                                               children: s(P, {
                                                 dgroMrUvV: `var(--token-914ca7eb-5a3f-4b30-91f2-b0673fccbddd, rgb(233, 240, 86))`,
                                                 EW3uMFtQq: `var(--token-8fd54f50-bedb-437c-8f4a-a55f910f3b8a, rgb(242, 241, 237))`,
-                                                GooMqzmQk: `EXPLORE THE NIGHT `,
+                                                GooMqzmQk: `VIEW NEXT SHOW `,
                                                 height: `100%`,
                                                 id: `iBUwOUN4x`,
                                                 IqENGdYIC: `var(--token-bfeeed00-ba1d-4bff-9fe6-7dffa0b0429a, rgb(8, 8, 8))`,

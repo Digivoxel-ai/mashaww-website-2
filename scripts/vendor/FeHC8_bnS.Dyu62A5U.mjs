@@ -1855,7 +1855,7 @@ var G,
       }),
       (Pt = { GQyIdgL0Q: Q }),
       (Ft = {
-        async getSlugByRecordId(e, t) { let __l = { lngc2Hnge: `noctra-020`, YdTErfq7Z: `noctra-021`, nAzFTeoea: `noctra-022`, s9Oj1kAK1: `noctra-023`, drn5GC1_3: `noctra-024` }[e]; if (__l) return __l;
+        async getSlugByRecordId(e, t) { let __l = { lngc2Hnge: `masshaw-020`, YdTErfq7Z: `masshaw-021`, nAzFTeoea: `masshaw-022`, s9Oj1kAK1: `masshaw-023`, drn5GC1_3: `masshaw-024` }[e]; if (__l) return __l;
           let [n] = await X.query(
             {
               from: { data: Z, type: `Collection` },

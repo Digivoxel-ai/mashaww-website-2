@@ -287,8 +287,8 @@ e(() => {
                         pixelHeight: 1080,
                         pixelWidth: 1920,
                         sizes: p?.width || `100vw`,
-                        src: `../../assets/images/C5L2ICg6K4yJogIytqQEa0vtcI.jpg`,
-                        srcSet: `../../assets/images/C5L2ICg6K4yJogIytqQEa0vtcI.jpg?scale-down-to=512&width=1920&height=1080 512w,../../assets/images/C5L2ICg6K4yJogIytqQEa0vtcI.jpg?scale-down-to=1024&width=1920&height=1080 1024w,../../assets/images/C5L2ICg6K4yJogIytqQEa0vtcI.jpg 1920w`,
+                        src: `../..//assets/masshaw/ali-khadar-founder-1200.webp`,
+                        srcSet: `../..//assets/masshaw/ali-khadar-founder-1200.webp?scale-down-to=512&width=1920&height=1080 512w,../..//assets/masshaw/ali-khadar-founder-1200.webp?scale-down-to=1024&width=1920&height=1080 1024w,../..//assets/masshaw/ali-khadar-founder-1200.webp 1920w`,
                       },
                       className: `framer-9h3mjr`,
                       "data-framer-name": `hero`,
@@ -310,7 +310,7 @@ e(() => {
                                       style: {
                                         "--framer-text-color": `var(--token-8fd54f50-bedb-437c-8f4a-a55f910f3b8a, rgb(242, 241, 237))`,
                                       },
-                                      children: `THE NIGHT HAS A FREQUENCY.`,
+                                      children: `LIVE EVENTS | HYDERABAD`,
                                     }),
                                   }),
                                   className: `framer-1yzhg82`,
@@ -351,7 +351,7 @@ e(() => {
                                       style: {
                                         "--framer-text-color": `var(--token-8fd54f50-bedb-437c-8f4a-a55f910f3b8a, rgb(242, 241, 237))`,
                                       },
-                                      children: `NOCTRA`,
+                                      children: `MASSHAW`,
                                     }),
                                   }),
                                   className: `framer-1drfk4e`,
@@ -374,7 +374,7 @@ e(() => {
                                               style: {
                                                 "--framer-text-color": `var(--token-914ca7eb-5a3f-4b30-91f2-b0673fccbddd, rgb(154, 255, 71))`,
                                               },
-                                              children: `WE CREATE NIGHTS`,
+                                              children: `WE CREATE MOMENTS`,
                                             }),
                                             o(`span`, {
                                               style: {
@@ -483,7 +483,7 @@ e(() => {
                                                 children: o(L, {
                                                   dgroMrUvV: `var(--token-914ca7eb-5a3f-4b30-91f2-b0673fccbddd, rgb(233, 240, 86))`,
                                                   EW3uMFtQq: `var(--token-8fd54f50-bedb-437c-8f4a-a55f910f3b8a, rgb(242, 241, 237))`,
-                                                  GooMqzmQk: `EXPLORE THE NIGHT `,
+                                                  GooMqzmQk: `VIEW NEXT SHOW `,
                                                   height: `100%`,
                                                   id: `qoelQYLeV`,
                                                   IqENGdYIC: `var(--token-bfeeed00-ba1d-4bff-9fe6-7dffa0b0429a, rgb(8, 8, 8))`,
@@ -663,8 +663,8 @@ e(() => {
                                 positionX: `45.2%`,
                                 positionY: `44.2%`,
                                 sizes: `max((${p?.width || `100vw`} - 10px) / 2, 1px)`,
-                                src: `../../assets/images/i8EHy0Cbtwbssav1MmTO8whj4Y.jpg?width=2752&height=1536`,
-                                srcSet: `../../assets/images/i8EHy0Cbtwbssav1MmTO8whj4Y.jpg?scale-down-to=512&width=2752&height=1536 512w,../../assets/images/i8EHy0Cbtwbssav1MmTO8whj4Y.jpg 1024w,../../assets/images/i8EHy0Cbtwbssav1MmTO8whj4Y.jpg?scale-down-to=2048&width=2752&height=1536 2048w,../../assets/images/i8EHy0Cbtwbssav1MmTO8whj4Y.jpg?width=2752&height=1536 2752w`,
+                                src: `../..//assets/masshaw/about-band.webp`,
+                                srcSet: `../..//assets/masshaw/about-band.webp?scale-down-to=512&width=2752&height=1536 512w,../..//assets/masshaw/about-band.webp 1024w,../..//assets/masshaw/about-band.webp?scale-down-to=2048&width=2752&height=1536 2048w,../..//assets/masshaw/about-band.webp 2752w`,
                               },
                             },
                             vwP9vXk3M: {
@@ -679,8 +679,8 @@ e(() => {
                                 positionX: `44%`,
                                 positionY: `50.1%`,
                                 sizes: p?.width || `100vw`,
-                                src: `../../assets/images/i8EHy0Cbtwbssav1MmTO8whj4Y.jpg?width=2752&height=1536`,
-                                srcSet: `../../assets/images/i8EHy0Cbtwbssav1MmTO8whj4Y.jpg?scale-down-to=512&width=2752&height=1536 512w,../../assets/images/i8EHy0Cbtwbssav1MmTO8whj4Y.jpg 1024w,../../assets/images/i8EHy0Cbtwbssav1MmTO8whj4Y.jpg?scale-down-to=2048&width=2752&height=1536 2048w,../../assets/images/i8EHy0Cbtwbssav1MmTO8whj4Y.jpg?width=2752&height=1536 2752w`,
+                                src: `../..//assets/masshaw/about-band.webp`,
+                                srcSet: `../..//assets/masshaw/about-band.webp?scale-down-to=512&width=2752&height=1536 512w,../..//assets/masshaw/about-band.webp 1024w,../..//assets/masshaw/about-band.webp?scale-down-to=2048&width=2752&height=1536 2048w,../..//assets/masshaw/about-band.webp 2752w`,
                               },
                             },
                           },
@@ -696,8 +696,8 @@ e(() => {
                               positionX: `41.9%`,
                               positionY: `48%`,
                               sizes: `max(${p?.width || `100vw`} - 571px, 1px)`,
-                              src: `../../assets/images/i8EHy0Cbtwbssav1MmTO8whj4Y.jpg?width=2752&height=1536`,
-                              srcSet: `../../assets/images/i8EHy0Cbtwbssav1MmTO8whj4Y.jpg?scale-down-to=512&width=2752&height=1536 512w,../../assets/images/i8EHy0Cbtwbssav1MmTO8whj4Y.jpg 1024w,../../assets/images/i8EHy0Cbtwbssav1MmTO8whj4Y.jpg?scale-down-to=2048&width=2752&height=1536 2048w,../../assets/images/i8EHy0Cbtwbssav1MmTO8whj4Y.jpg?width=2752&height=1536 2752w`,
+                              src: `../..//assets/masshaw/about-band.webp`,
+                              srcSet: `../..//assets/masshaw/about-band.webp?scale-down-to=512&width=2752&height=1536 512w,../..//assets/masshaw/about-band.webp 1024w,../..//assets/masshaw/about-band.webp?scale-down-to=2048&width=2752&height=1536 2048w,../..//assets/masshaw/about-band.webp 2752w`,
                             },
                             className: `framer-1bfxcwq`,
                             "data-framer-name": `hero`,
@@ -745,14 +745,14 @@ e(() => {
                                         className: `framer-styles-preset-14kbhic`,
                                         "data-styles-preset": `JSJpXdoFj`,
                                         dir: `auto`,
-                                        children: `THROUGH OUR`,
+                                        children: `FROM OUR`,
                                       }),
                                       a(`h1`, {
                                         className: `framer-styles-preset-14kbhic`,
                                         "data-styles-preset": `JSJpXdoFj`,
                                         dir: `auto`,
                                         children: [
-                                          `EYES`,
+                                          `ARCHIVE`,
                                           o(`span`, {
                                             style: {
                                               "--framer-text-color": `var(--token-914ca7eb-5a3f-4b30-91f2-b0673fccbddd, rgb(154, 255, 71))`,
@@ -861,8 +861,8 @@ e(() => {
                               pixelHeight: 1536,
                               pixelWidth: 2752,
                               sizes: p?.width || `100vw`,
-                              src: `../../assets/images/9ByI9enlYD124dfuknkrXQkT7w.jpg?width=2752&height=1536`,
-                              srcSet: `../../assets/images/9ByI9enlYD124dfuknkrXQkT7w.jpg?scale-down-to=512&width=2752&height=1536 512w,../../assets/images/9ByI9enlYD124dfuknkrXQkT7w.jpg?scale-down-to=1024&width=2752&height=1536 1024w,../../assets/images/9ByI9enlYD124dfuknkrXQkT7w.jpg 2048w,../../assets/images/9ByI9enlYD124dfuknkrXQkT7w.jpg?width=2752&height=1536 2752w`,
+                              src: `../..//assets/masshaw/about-band.webp`,
+                              srcSet: `../..//assets/masshaw/about-band.webp?scale-down-to=512&width=2752&height=1536 512w,../..//assets/masshaw/about-band.webp?scale-down-to=1024&width=2752&height=1536 1024w,../..//assets/masshaw/about-band.webp 2048w,../..//assets/masshaw/about-band.webp 2752w`,
                             },
                           },
                         },
@@ -876,8 +876,8 @@ e(() => {
                             pixelHeight: 1536,
                             pixelWidth: 2752,
                             sizes: p?.width || `100vw`,
-                            src: `../../assets/images/9ByI9enlYD124dfuknkrXQkT7w.jpg?width=2752&height=1536`,
-                            srcSet: `../../assets/images/9ByI9enlYD124dfuknkrXQkT7w.jpg?scale-down-to=512&width=2752&height=1536 512w,../../assets/images/9ByI9enlYD124dfuknkrXQkT7w.jpg?scale-down-to=1024&width=2752&height=1536 1024w,../../assets/images/9ByI9enlYD124dfuknkrXQkT7w.jpg 2048w,../../assets/images/9ByI9enlYD124dfuknkrXQkT7w.jpg?width=2752&height=1536 2752w`,
+                            src: `../..//assets/masshaw/about-band.webp`,
+                            srcSet: `../..//assets/masshaw/about-band.webp?scale-down-to=512&width=2752&height=1536 512w,../..//assets/masshaw/about-band.webp?scale-down-to=1024&width=2752&height=1536 1024w,../..//assets/masshaw/about-band.webp 2048w,../..//assets/masshaw/about-band.webp 2752w`,
                           },
                           className: `framer-eiged4`,
                           "data-framer-name": `BG Image`,
@@ -925,7 +925,7 @@ e(() => {
                                                 "data-styles-preset": `JSJpXdoFj`,
                                                 dir: `auto`,
                                                 children: [
-                                                  `NOCTRA`,
+                                                  `MASSHAW`,
                                                   o(`span`, {
                                                     style: {
                                                       "--framer-text-color": `var(--token-914ca7eb-5a3f-4b30-91f2-b0673fccbddd, rgb(154, 255, 71))`,
@@ -954,7 +954,7 @@ e(() => {
                                               "data-styles-preset": `dLBf9J5bU`,
                                               dir: `auto`,
                                               children: [
-                                                `NOCTRA is an independent nightlife`,
+                                                `MASSHAW is an independent nightlife`,
                                                 o(`br`, {}),
                                                 `collective built around music,`,
                                               ],
@@ -1020,7 +1020,7 @@ e(() => {
                                             style: {
                                               "--framer-text-color": `var(--token-914ca7eb-5a3f-4b30-91f2-b0673fccbddd, rgb(154, 255, 71))`,
                                             },
-                                            children: `NO RULES.`,
+                                            children: `CONCERTS.`,
                                           }),
                                           o(`h1`, {
                                             className: `framer-styles-preset-f84m8b`,
@@ -1029,7 +1029,7 @@ e(() => {
                                             style: {
                                               "--framer-text-color": `var(--token-914ca7eb-5a3f-4b30-91f2-b0673fccbddd, rgb(154, 255, 71))`,
                                             },
-                                            children: `NO ROUTINE.`,
+                                            children: `FESTIVALS.`,
                                           }),
                                           o(`h1`, {
                                             className: `framer-styles-preset-f84m8b`,
@@ -1038,7 +1038,7 @@ e(() => {
                                             style: {
                                               "--framer-text-color": `var(--token-914ca7eb-5a3f-4b30-91f2-b0673fccbddd, rgb(154, 255, 71))`,
                                             },
-                                            children: `NO SLEEP.`,
+                                            children: `MAHA NAVRATRI 2022.`,
                                           }),
                                         ],
                                       }),
@@ -1363,7 +1363,7 @@ e(() => {
                                               children: o(L, {
                                                 dgroMrUvV: `var(--token-914ca7eb-5a3f-4b30-91f2-b0673fccbddd, rgb(233, 240, 86))`,
                                                 EW3uMFtQq: `var(--token-8fd54f50-bedb-437c-8f4a-a55f910f3b8a, rgb(242, 241, 237))`,
-                                                GooMqzmQk: `EXPLORE THE NIGHT `,
+                                                GooMqzmQk: `VIEW NEXT SHOW `,
                                                 height: `100%`,
                                                 id: `t4qWwckEw`,
                                                 IqENGdYIC: `var(--token-bfeeed00-ba1d-4bff-9fe6-7dffa0b0429a, rgb(8, 8, 8))`,
