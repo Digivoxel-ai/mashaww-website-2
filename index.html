@@ -2369,7 +2369,7 @@
     }
     if (trailerBtn) {
       trailerBtn.addEventListener('click', function() {
-        if (typeof bgAudio !== 'undefined' && !bgAudio.paused) bgAudio.pause();
+        if (window.__mlBgAudio && !window.__mlBgAudio.paused) window.__mlBgAudio.pause();
         videoEl.src = '/assets/videos/blockbuster.mp4';
         videoEl.muted = false;
         videoEl.currentTime = 0;
@@ -2387,57 +2387,12 @@
       if (document.fullscreenElement && document.exitFullscreen) {
         document.exitFullscreen().catch(function(){});
       }
-      if (typeof soundOn !== 'undefined' && soundOn && typeof bgAudio !== 'undefined') {
-        bgAudio.play().catch(function(){});
+      if (window.__mlSoundOn && window.__mlBgAudio) {
+        window.__mlBgAudio.play().catch(function(){});
       }
     }
     videoClose.addEventListener('click', closeVideo);
     videoModal.addEventListener('click', function(e) { if (e.target === videoModal) closeVideo(); });
-  }
-
-  var soundBtn = document.getElementById('mlSoundBtn');
-  var soundLabel = document.getElementById('mlSoundLabel');
-  var soundOn = false;
-  var playlist = [
-    '/assets/misc/o4g3FXYuiUJIG0e5Lhik1jhMbVs.mp3',
-    '/assets/misc/UtVnZ4bejiXG1fEDquBCWVKmDc.mp3',
-    '/assets/misc/gZONRtDc7kkaczniZcXetSCw4U.mp3'
-  ];
-  var trackIndex = 0;
-  var maxTrackSec = 60;
-  var baseVol = 0.45;
-  var bgAudio = new Audio(playlist[trackIndex]);
-  bgAudio.volume = baseVol;
-  function playNextTrack() {
-    trackIndex = (trackIndex + 1) % playlist.length;
-    bgAudio.src = playlist[trackIndex];
-    bgAudio.volume = baseVol;
-    if (soundOn) {
-      bgAudio.play().catch(function(){});
-    }
-  }
-  bgAudio.addEventListener('timeupdate', function() {
-    if (bgAudio.currentTime >= maxTrackSec) {
-      playNextTrack();
-    } else if (bgAudio.currentTime >= maxTrackSec - 1.5) {
-      bgAudio.volume = baseVol * Math.max(0, (maxTrackSec - bgAudio.currentTime) / 1.5);
-    }
-  });
-  bgAudio.addEventListener('ended', playNextTrack);
-  if (soundBtn && soundLabel) {
-    soundBtn.addEventListener('click', function() {
-      soundOn = !soundOn;
-      soundBtn.classList.toggle('is-on', soundOn);
-      soundBtn.setAttribute('aria-pressed', String(soundOn));
-      soundLabel.textContent = soundOn ? 'SOUND ON' : 'SOUND OFF';
-      if (soundOn) {
-        bgAudio.play().catch(function(){});
-      } else {
-        bgAudio.pause();
-      }
-      var framerSound = document.querySelector('#main .framer-G8g6f [role="button"], #main .framer-Q5yN1 [role="button"]');
-      if (framerSound) framerSound.click();
-    });
   }
 
   // Volumetric Moving Stage Lights Canvas (60fps smooth left <-> right swing)
@@ -2583,6 +2538,6 @@
 })();
 </script>
 <!-- ML-REDESIGN-JS-END -->
-
+<script src="/assets/masshaw/bg-audio.js"></script>
 </body>
 </html>

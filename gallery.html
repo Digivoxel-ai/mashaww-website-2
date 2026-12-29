@@ -697,19 +697,6 @@ html, body { overflow-x: hidden; max-width: 100%; }
 </div>
 <script>
 (function(){
-  var sb=document.getElementById('glSoundBtn'), sl=document.getElementById('glSoundLabel'), on=false;
-  var pl=['/assets/misc/o4g3FXYuiUJIG0e5Lhik1jhMbVs.mp3','/assets/misc/UtVnZ4bejiXG1fEDquBCWVKmDc.mp3','/assets/misc/gZONRtDc7kkaczniZcXetSCw4U.mp3'];
-  var ti=0, maxS=60, bv=0.45, au=new Audio(pl[0]);
-  au.volume=bv;
-  function nxt(){ ti=(ti+1)%pl.length; au.src=pl[ti]; au.volume=bv; if(on) au.play().catch(function(){}); }
-  au.addEventListener('timeupdate',function(){ if(au.currentTime>=maxS){ nxt(); } else if(au.currentTime>=maxS-1.5){ au.volume=bv*Math.max(0,(maxS-au.currentTime)/1.5); } });
-  au.addEventListener('ended',nxt);
-  if(sb&&sl){
-    sb.addEventListener('click',function(){
-      on=!on; sb.setAttribute('aria-pressed',String(on)); sl.textContent=on?'SOUND ON':'SOUND OFF';
-      if(on){ au.play().catch(function(){}); } else { au.pause(); }
-    });
-  }
   var b=document.getElementById('mlMobBurger'), d=document.getElementById('mlMobDrawer'), c=document.getElementById('mlMobClose');
   if(b&&d&&c){
     b.addEventListener('click',function(){d.classList.add('is-open');});
@@ -718,5 +705,6 @@ html, body { overflow-x: hidden; max-width: 100%; }
   }
 })();
 </script>
+<script src="/assets/masshaw/bg-audio.js"></script>
 </body>
 </html>
