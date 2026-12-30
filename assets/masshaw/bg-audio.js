@@ -139,6 +139,7 @@
         // Swap <body> while preserving window.__mlBgAudio
         document.body.innerHTML = doc.body.innerHTML;
         bindSoundButton();
+        if (window.__mlApplyEventSchedule) window.__mlApplyEventSchedule();
 
         // Execute inline scripts from the new page (skipping bg-audio.js)
         Array.prototype.slice.call(document.body.querySelectorAll('script')).forEach(function (oldScript) {
