@@ -1055,45 +1055,46 @@
   .ml-card-bottom {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding-top: 10px;
+    padding-top: 12px;
   }
-  .ml-status-upcoming {
+  .ml-teaser-btn {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
+    gap: 12px;
+    padding: 4px 16px 4px 4px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(163, 255, 18, 0.72);
+    background: rgba(10, 16, 10, 0.85);
+    color: #fff;
     font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
+    font-weight: 800;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.92);
+    cursor: pointer;
+    box-shadow: 0 0 16px rgba(163, 255, 18, 0.16);
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
   }
-  .ml-dot-red {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #ff4757;
-    box-shadow: 0 0 8px rgba(255, 71, 87, 0.75);
+  .ml-teaser-btn:hover {
+    transform: translateY(-1px);
+    border-color: var(--ml-neon);
+    background: rgba(163, 255, 18, 0.12);
+    box-shadow: 0 0 22px rgba(163, 255, 18, 0.32);
   }
-  .ml-card-play {
-    width: 38px;
-    height: 38px;
+  .ml-teaser-play {
+    width: 34px;
+    height: 34px;
     border-radius: 50%;
     border: 1.5px solid var(--ml-neon);
-    background: rgba(163, 255, 18, 0.12);
-    color: #ffffff;
+    background: rgba(163, 255, 18, 0.14);
+    color: var(--ml-neon);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    cursor: pointer;
-    text-decoration: none;
-    transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    flex-shrink: 0;
   }
-  .ml-card-play:hover {
-    transform: scale(1.08);
+  .ml-teaser-btn:hover .ml-teaser-play {
     background: var(--ml-neon);
     color: #060806;
-    box-shadow: 0 0 18px var(--ml-neon-glow);
   }
   .ml-card-photo {
     position: relative;
@@ -1989,14 +1990,17 @@
               </span>
               <span>
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                VISAKHAPATNAM
+                Indira Priya Darshini Stadium, Visakhapatnam
               </span>
             </div>
             <div class="ml-card-bottom">
-              <span class="ml-status-upcoming"><span class="ml-dot-red" aria-hidden="true"></span>UPCOMING</span>
-              <a href="./#next-event" class="ml-card-play" aria-label="View Shreya Ghoshal Visakhapatnam event details">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg>
-              </a>
+              <button type="button" id="mlWatchTeaserBtn" class="ml-teaser-btn" aria-label="Watch event teaser">
+                <span class="ml-teaser-play" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg>
+                </span>
+                <span>WATCH EVENT TEASER</span>
+                <span aria-hidden="true">→</span>
+              </button>
             </div>
           </div>
         </div>
@@ -2139,7 +2143,7 @@
           </div>
           <div class="ml-ne-bot-item">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span>Indira Priyadarshini Stadium,<br>Visakhapatnam.</span>
+            <span>Indira Priya Darshini Stadium,<br>Visakhapatnam.</span>
           </div>
         </div>
       </div>
@@ -2148,7 +2152,7 @@
         <a href="https://www.district.in/events/shreya-ghoshal-the-unstoppable-india-tour-vizag-buy-tickets" target="_blank" rel="noopener" class="ml-cta-primary">BOOK TICKETS ↗</a>
         <button type="button" id="mlWatchTrailerBtn" class="ml-cta-secondary">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-          WATCH TRAILER
+          WATCH TEASER
         </button>
         <a href="/upcoming-events" class="ml-cta-secondary" style="text-decoration:none;">ALL UPCOMING SHOWS →</a>
       </div>
@@ -2411,6 +2415,7 @@
 
   var watchBtn = document.getElementById('mlWatchHighlightsBtn');
   var trailerBtn = document.getElementById('mlWatchTrailerBtn');
+  var teaserBtn = document.getElementById('mlWatchTeaserBtn');
   var videoModal = document.getElementById('mlVideoModal');
   var videoClose = document.getElementById('mlVideoClose');
   var videoEl = document.getElementById('mlHighlightsVideo');
@@ -2421,20 +2426,20 @@
         videoEl.play().catch(function(){});
       });
     }
-    if (trailerBtn) {
-      trailerBtn.addEventListener('click', function() {
-        if (window.__mlBgAudio && !window.__mlBgAudio.paused) window.__mlBgAudio.pause();
-        videoEl.src = '/assets/videos/blockbuster.mp4';
-        videoEl.muted = false;
-        videoEl.currentTime = 0;
-        videoModal.classList.add('is-open');
-        videoEl.play().catch(function(){});
-        var fsTarget = videoEl.requestFullscreen ? videoEl : videoModal;
-        if (fsTarget.requestFullscreen) {
-          fsTarget.requestFullscreen().catch(function(){});
-        }
-      });
+    function playTeaserFullscreen() {
+      if (window.__mlBgAudio && !window.__mlBgAudio.paused) window.__mlBgAudio.pause();
+      videoEl.src = '/assets/videos/blockbuster.mp4';
+      videoEl.muted = false;
+      videoEl.currentTime = 0;
+      videoModal.classList.add('is-open');
+      videoEl.play().catch(function(){});
+      var fsTarget = videoEl.requestFullscreen ? videoEl : videoModal;
+      if (fsTarget.requestFullscreen) {
+        fsTarget.requestFullscreen().catch(function(){});
+      }
     }
+    if (trailerBtn) trailerBtn.addEventListener('click', playTeaserFullscreen);
+    if (teaserBtn) teaserBtn.addEventListener('click', playTeaserFullscreen);
     function closeVideo() {
       videoModal.classList.remove('is-open');
       videoEl.pause();

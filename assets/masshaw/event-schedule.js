@@ -48,7 +48,7 @@
       if (sub) sub.innerHTML = 'LIVE IN<br>HYDERABAD';
       var metaSpans = heroCard.querySelectorAll('.ml-card-meta > span');
       if (metaSpans[0]) replaceTrailingText(metaSpans[0], '20 FEB 2027');
-      if (metaSpans[1]) replaceTrailingText(metaSpans[1], 'HYDERABAD');
+      if (metaSpans[1]) replaceTrailingText(metaSpans[1], 'Gachibowli Stadium, Hyderabad');
     }
 
     // 3. 01 NEXT EVENT section
