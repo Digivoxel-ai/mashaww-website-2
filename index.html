@@ -16,7 +16,7 @@
     position: relative;
     width: 100%;
     padding: 64px 0 48px;
-    background: #050806;
+    background: #040604;
     color: #fff;
     font-family: 'Inter', 'Inter Display', sans-serif;
     overflow: hidden;
@@ -149,17 +149,17 @@
   .ml-artists-sec::before {
     content: "";
     position: absolute;
-    top: -60px; right: -80px;
-    width: 460px; height: 300px;
-    background: radial-gradient(ellipse at center, rgba(182, 255, 0, 0.14), transparent 70%);
+    top: 24px; right: -60px;
+    width: 440px; height: 280px;
+    background: radial-gradient(ellipse at center, rgba(182, 255, 0, 0.12), transparent 68%);
     pointer-events: none;
   }
   .ml-artists-sec::after {
     content: "";
     position: absolute;
-    bottom: -60px; left: -90px;
-    width: 420px; height: 280px;
-    background: radial-gradient(ellipse at center, rgba(182, 255, 0, 0.12), transparent 70%);
+    bottom: 24px; left: -60px;
+    width: 420px; height: 260px;
+    background: radial-gradient(ellipse at center, rgba(182, 255, 0, 0.10), transparent 68%);
     pointer-events: none;
   }
 
@@ -365,6 +365,8 @@
     inset: 0;
     z-index: 0;
     pointer-events: none;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
     background:
       conic-gradient(from 142deg at 40% 4%, transparent 0deg, rgba(182, 255, 0, 0.22) 6deg, transparent 13deg),
       conic-gradient(from 142deg at 45% 3%, transparent 0deg, rgba(182, 255, 0, 0.20) 6deg, transparent 13deg),
@@ -1511,12 +1513,16 @@
     font-family: 'Inter', 'Inter Display', sans-serif;
     overflow: hidden;
   }
-  @keyframes mlWaveFlowA {
-    0%   { transform: scale(1.12, 1.04) translate3d(-3%, 1.4%, 0) skewY(-1.5deg); }
-    25%  { transform: scale(1.14, 1.10) translate3d(0%, -1.6%, 0) skewY(0.4deg); }
-    50%  { transform: scale(1.12, 1.14) translate3d(3%, -0.4%, 0) skewY(1.5deg); }
-    75%  { transform: scale(1.14, 1.08) translate3d(0%, 1.6%, 0) skewY(-0.4deg); }
-    100% { transform: scale(1.12, 1.04) translate3d(-3%, 1.4%, 0) skewY(-1.5deg); }
+  .ml-belief::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 190px;
+    height: 130px;
+    background: radial-gradient(ellipse at 100% 100%, #040604 52%, transparent 82%);
+    pointer-events: none;
+    z-index: 2;
   }
   .ml-belief-wave {
     position: absolute;
@@ -1524,22 +1530,19 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center center;
+    object-position: center 62%;
+    transform: rotate(-14deg) translate(3%, 12%) scale(1.18);
+    transform-origin: center center;
     mix-blend-mode: screen;
-    opacity: 0.95;
-    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 80%, transparent 100%);
-    mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 80%, transparent 100%);
-    will-change: transform;
-    animation: mlWaveFlowA 8s ease-in-out infinite;
+    opacity: 0.90;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 84%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 84%, transparent 100%);
     pointer-events: none;
     z-index: 1;
   }
-  @media (prefers-reduced-motion: reduce) {
-    .ml-belief-wave { animation: none; }
-  }
   .ml-belief-container {
     position: relative;
-    z-index: 2;
+    z-index: 3;
     max-width: 1480px;
     width: calc(100% - 56px);
     margin: 0 auto;
@@ -2240,7 +2243,9 @@
 <!-- ML-EVENTS04-HTML-END -->
 <!-- ML-BELIEF-FOOTER-HTML-START -->
 <section class="ml-belief" aria-label="The Belief">
-  <img loading="lazy" decoding="async" class="ml-belief-wave" src="/assets/masshaw/belief-wave.jpg" alt="" aria-hidden="true">
+  <video class="ml-belief-wave" autoplay muted loop playsinline preload="auto" poster="/assets/masshaw/belief-wave.jpg" aria-hidden="true">
+    <source src="/assets/masshaw/belief-wave.mp4?v=2" type="video/mp4">
+  </video>
   <div class="ml-belief-container">
     <div>
       <div class="ml-bel-eyebrow"><span>04</span><span>/ THE BELIEF</span></div>
